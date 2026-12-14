@@ -9,9 +9,9 @@
 ## Nội dung chính trên trang web (`index.html`)
 1. Chặng 1: Vì sao cần OPC. Phân tích 4 điểm gãy khi làm kinh doanh một mình bằng chat AI rời rạc.
 2. Chặng 2: Lối tư duy System Architect. Chủ doanh nghiệp giữ 3 việc kiến trúc và tách Người làm khác Người kiểm. Hệ thống giữ tháp 4 tầng và tự chủ 3 mức theo rủi ro.
-3. Chặng 3: Ứng dụng ngành & Starter Kit. Gồm 12 slide trình chiếu, 3 tệp Starter Kit (`IDENTITY.md`, `ROLES.md`, `COORDINATION.md`) và 3 ứng dụng ngành nghề.
+3. Chặng 3: Ứng dụng ngành & Starter Kit 4 tệp Markdown. Gồm 12 slide trình chiếu và 3 ứng dụng ngành nghề. Bộ Starter Kit gồm `INTERVIEW.md` (34 câu hỏi phỏng vấn Owner × AI), `IDENTITY.md`, `ROLES.md` và `COORDINATION.md`.
 4. Ba ứng dụng ngành nghề: **Yoga Business**, **Xây cộng đồng** và **Nutritionist** theo cấu trúc Kinh doanh, Marketing, Vận hành và Cổng kiểm rủi ro.
 
 ## Kho tài liệu gốc mở rộng (`materials/`)
 - Thư mục `materials/` giữ nguyên bộ giáo án gốc mở rộng để tham khảo thêm.
-- Bao gồm `slides-and-script.md`, `facilitator-guide.md`, `learner-workbook.md` và thư mục `starter-kit/` với 6 tệp đầy đủ.
+- Bao gồm `slides-and-script.md`, `facilitator-guide.md`, `learner-workbook.md` và thư mục `starter-kit/` với 7 tệp đầy đủ (gồm `INTERVIEW.md`).

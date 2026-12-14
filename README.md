@@ -3,7 +3,7 @@
 Ứng dụng web tương tác của Jang Trịnh hướng dẫn chuyển từ chat AI cảm tính sang hệ điều hành kinh doanh một người (`OPC`).
 
 - **Trang web & Slide trực tiếp:** [https://jangtrinh.github.io/opc-workshop/](https://jangtrinh.github.io/opc-workshop/)
-- **Cấu trúc trang web:** `3` chặng cốt lõi, `12` slide giảng dạy, `3` ứng dụng ngành và `3` tệp Starter Kit.
+- **Cấu trúc trang web:** `3` chặng cốt lõi, `12` slide giảng dạy, `3` ứng dụng ngành và Starter Kit `4` tệp Markdown (gồm `INTERVIEW.md`).
 - **Giấy phép:** `PolyForm Shield License 1.0.0` (miễn phí, có điều khoản chống bán lại trong [LICENSE](LICENSE)).
 
 ---
@@ -23,7 +23,7 @@
 
 1. **Chặng 1: Vì sao cần OPC.** Chỉ ra `4` điểm gãy khi làm một mình bằng AI rời rạc. Đó là nghẽn ở chủ doanh nghiệp, loãng chất thương hiệu, tự viết tự duyệt và lặp lỗi mù.
 2. **Chặng 2: Lối tư duy System Architect.** Chủ doanh nghiệp giữ đúng `3` việc kiến trúc và tách khâu soạn nháp khỏi khâu rà soát. Hệ thống khóa tháp `4` tầng một chiều và tự chủ `3` mức theo rủi ro chạm khách.
-3. **Chặng 3: Ứng dụng ngành & Starter Kit 3 tệp.** Trình bày `3` ứng dụng **Yoga Business**, **Xây cộng đồng** và **Nutritionist**. Mỗi ứng dụng đi qua Kinh doanh, Marketing, Vận hành và Cổng kiểm rủi ro, kèm bộ `3` tệp Markdown dùng trong `15` phút.
+3. **Chặng 3: Ứng dụng ngành & Starter Kit 4 tệp Markdown.** Trình bày `3` ứng dụng **Yoga Business**, **Xây cộng đồng** và **Nutritionist** theo `4` góc nhìn. Kèm `INTERVIEW.md` (34 câu hỏi phỏng vấn Owner × AI) và `3` tệp vận hành dùng trong `15` phút.
 
 ---
 
@@ -31,8 +31,8 @@
 
 | Đường dẫn | Mục đích |
 |---|---|
-| [index.html](index.html) & `assets/` | Trang web tĩnh gồm `3` chặng, `12` slide trình chiếu, `3` ứng dụng ngành và `3` tệp Starter Kit |
-| [materials/](materials/slides-and-script.md) | Kho lưu trữ giáo án gốc mở rộng gồm bộ slide đầy đủ, tài liệu giảng viên, phiếu học viên và bộ `6` tệp chi tiết |
+| [index.html](index.html) & `assets/` | Trang web tĩnh gồm `3` chặng, `12` slide trình chiếu, `3` ứng dụng ngành và Starter Kit `4` tệp Markdown |
+| [materials/](materials/slides-and-script.md) | Kho lưu trữ giáo án gốc mở rộng gồm bộ slide đầy đủ, tài liệu giảng viên, phiếu học viên và bộ `7` tệp trong `starter-kit/` |
 
 ---
 
