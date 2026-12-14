@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Một Người</title>
-  <meta name="description" content="Bài giảng tương tác, 24 slide trình chiếu, bài tập thực hành và bộ Starter Kit vận hành One-Person Company (OPC) từ hệ thống design:os của Jang Trịnh.">
+  <meta name="description" content="Workshop OPC của Jang Trịnh: 3 chặng cốt lõi, 12 slide giảng dạy, 3 case thực tế từ design:os OPC và bộ Starter Kit 3 tệp Markdown chạy trên mọi công cụ AI.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Workshop Vận Hành OPC — One-Person Company">
-  <meta property="og:description" content="Lối tư duy System Architect, 4 điểm gãy cần OPC, 4 case thực tế từ design:os OPC và bộ Starter Kit dùng được ngay trên mọi công cụ AI.">
+  <meta property="og:description" content="Chuyển từ chat AI rời rạc sang hệ điều hành một người có tách vai Maker != Checker, cổng kiểm tra tự động và Starter Kit 3 tệp Markdown.">
   <meta property="og:url" content="https://jangtrinh.github.io/opc-workshop/">
   <meta property="og:image" content="https://jangtrinh.github.io/opc-workshop/assets/og-preview.png">
   <link rel="canonical" href="https://jangtrinh.github.io/opc-workshop/">
@@ -16,492 +16,224 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Workshop vận hành OPC có yêu cầu học viên phải biết lập trình không?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Không. Toàn bộ khung vận hành và bài tập thực hành chạy được bằng giấy bút hoặc các tệp Markdown thuần trên ChatGPT, Claude Web hay Gemini Web. Học viên kỹ thuật có thêm hướng dẫn gắn vào Claude Code, Cursor, Codex hoặc Antigravity trong 3 phút."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Nên chọn bản workshop 180 phút hay bản rút gọn 90 phút?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Bản 180 phút có sẵn 15 phút nghỉ giải lao và đủ thời gian làm trọn 8 tình huống điều phối, 4 case thực tế và 21 phút viết tại chỗ. Bản 90 phút giữ nguyên toàn bộ 4 mục tiêu học tập O1–O4 nhưng yêu cầu 30 phút tự hoàn thiện thêm ở nhà."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Sự khác biệt cốt lõi giữa dùng AI thông thường và vận hành OPC là gì?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Dùng AI thông thường đặt mọi quy tắc vào trí nhớ ngắn hạn của khung chat và để chính AI tự chấm bài của mình. Hệ thống OPC lưu toàn bộ nguyên tắc trên tệp Markdown, tách riêng Maker và Checker, giữ nguyên văn phê duyệt cho hành động ra ngoài và biến mọi sự cố thành cổng kiểm tra cố định."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Những số liệu và sự cố trong workshop đến từ đâu?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Toàn bộ số liệu đều trích trực tiếp từ hệ thống design:os OPC của Jang Trịnh (bản xuất ngày 11/12/2026 gồm 451 tệp, 20 hồ sơ, 71 skill, 106 routine) và nhật ký vận hành tuần 23/10–29/10/2026 (34 thread Figma, 29 tin nhắn PO, sự cố lộ thẻ thô 30/10 và đăng trùng Threads 03/11). Lớp thí điểm thực tế chưa chạy nên chưa có số liệu đo hiệu quả học tập."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Tôi có thể dùng lại bộ Starter Kit cho công ty hoặc công cụ AI khác không?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Có. Toàn bộ Starter Kit gồm 2 tệp nền tham chiếu và 3 tệp tự chỉnh sửa viết bằng Markdown thuần theo giấy phép PolyForm Shield 1.0.0: bạn được dùng miễn phí cho dự án cá nhân hoặc công việc nội bộ, không phụ thuộc vào bất kỳ nền tảng AI nào."
-        }
-      }
+    "@type": "Course",
+    "name": "Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Một Người",
+    "description": "Khóa học thực hành 3 chặng với 12 slide giảng dạy, 3 case thực tế từ hệ thống design:os OPC và bộ Starter Kit 3 tệp Markdown chuẩn.",
+    "provider": { "@type": "Person", "name": "Jang Trịnh", "url": "https://jangtrinh.github.io/opc-workshop/" },
+    "inLanguage": "vi",
+    "syllabusSections": [
+      { "@type": "Syllabus", "name": "Chặng 1: Vì sao cách chat AI rời rạc bị gãy" },
+      { "@type": "Syllabus", "name": "Chặng 2: Lối tư duy System Architect & Tháp 4 tầng" },
+      { "@type": "Syllabus", "name": "Chặng 3: Case thực tế & Starter Kit 3 tệp Markdown" }
     ]
   }
   </script>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" fill="#fca849"/>
-          <rect x="7" y="7" width="10" height="10" rx="2" fill="#09090b"/>
-        </svg>
-        <span>OPC WORKSHOP</span>
-      </a>
-      <nav class="nav-links" aria-label="Điều hướng workshop">
-        <a href="#why">Tại sao cần</a>
-        <a href="#mindset">Lối tư duy</a>
-        <a href="#cases">Case thật</a>
-        <a href="#lab">Lab &amp; Starter Kit</a>
-      </nav>
-      <div class="header-controls">
-        <div class="segmented" role="group" aria-label="Chọn thời lượng buổi dạy">
-          <button type="button" class="seg-btn" id="modeFullBtn" aria-pressed="true">180p</button>
-          <button type="button" class="seg-btn" id="modeCompactBtn" aria-pressed="false">90p</button>
-        </div>
-        <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Chuyển giao diện sáng hoặc tối" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
-          </svg>
-        </button>
-        <button type="button" class="btn btn-solid" id="openDeckBtn">Trình chiếu 24 slide</button>
-      </div>
+    <a href="#top" class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#fca849"/>
+        <rect x="8" y="8" width="8" height="8" rx="2" fill="#09090b"/>
+      </svg>
+      <span>OPC Workshop</span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#why">Vì sao cần</a>
+      <a href="#mindset">Lối tư duy</a>
+      <a href="#cases">Case thật</a>
+      <a href="#kit">Starter Kit</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggleBtn" class="btn btn-secondary" type="button" aria-pressed="false">Nền sáng</button>
+      <button id="openDeckBtn" class="btn btn-primary" type="button">Trình chiếu 12 slide</button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="section">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">DESIGN:OS OPC · WORKSHOP VẬN HÀNH MỘT NGƯỜI</p>
-          <h1>Từ chat AI cảm tính đến hệ điều hành một người.</h1>
-          <p class="lede">
-            Model mạnh hơn không tự tạo năng suất nếu thiếu kỷ luật vận hành. Workshop này truyền đạt trọn bộ tư duy System Architect, 4 lý do gãy cấu trúc khi dùng AI rời rạc, và 4 case thật từ hệ thống 451 tệp của Jang Trịnh.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-solid" id="heroStartDeckBtn">Trình chiếu 24 slide</button>
-            <a href="#lab" class="btn">Dựng Starter Kit</a>
-            <a href="materials/README.md" class="btn">Giáo án</a>
-          </div>
-          <dl class="facts-register" id="factsRegister" aria-label="Thông số workshop"></dl>
-        </div>
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow">design:os OPC · Tài liệu Workshop</p>
+      <h1 id="heroTitle">Từ chat AI cảm tính đến hệ điều hành một người.</h1>
+      <p class="hero-lead">Thay thói quen gõ nhắc việc rời rạc bằng hệ thống vận hành One-Person Company có bản sắc cố định, tách bạch Maker != Checker và cổng kiểm tra biến sẹo thật thành luật tự động.</p>
+      <div class="hero-actions">
+        <button id="heroStartDeckBtn" class="btn btn-primary" type="button">Trình chiếu 12 slide</button>
+        <a class="btn btn-secondary" href="#kit">Lấy Starter Kit</a>
+      </div>
+      <dl class="summary-strip">
+        <div><dt>Cấu trúc tinh gọn</dt><dd>3 chặng cốt lõi</dd></div>
+        <div><dt>Bộ bài giảng</dt><dd>12 slide giảng dạy</dd></div>
+        <div><dt>Mang về chạy ngay</dt><dd>3 tệp Markdown chuẩn</dd></div>
+      </dl>
+    </section>
 
-        <aside class="timing-card" aria-labelledby="timingTitle">
-          <div class="timing-head">
-            <h2 id="timingTitle" style="font-size:20px;margin:0;">Nhịp giảng dạy</h2>
-            <span class="badge badge-accent tabular" id="timingTotalBadge">180 phút</span>
-          </div>
-          <p class="muted" id="timingSummaryNote" style="margin:0 0 14px;">Bản đầy đủ có 15 phút nghỉ giữa giờ và đủ 8 câu điều phối.</p>
-          <div class="timing-list" id="timingList"></div>
-        </aside>
+    <section id="why" class="section" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Vì sao dùng AI theo kiểu hỏi-đáp sớm chạm trần</h2>
+      <p class="section-lead">Khi đầu việc tăng lên, mọi quy tắc gửi bằng lời trong khung chat đều trôi mất. Hệ điều hành OPC chuyển toàn bộ kỷ luật vận hành lên tệp và cổng kiểm độc lập.</p>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Khía cạnh</th>
+              <th scope="col">Chợ chat hỏi-đáp</th>
+              <th scope="col">Hệ điều hành OPC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Vai trò của bạn</td><td>Tự gõ lệnh vặt và tự sửa tay từng lỗi nhỏ</td><td>System Architect: đặt hướng, giữ gu, duyệt điểm chốt</td></tr>
+            <tr><td>Nơi giữ quy tắc</td><td>Trí nhớ ngắn hạn của từng đoạn chat</td><td>Lưu cố định trên 3 tệp Markdown dùng cho mọi công cụ</td></tr>
+            <tr><td>Kiểm tra chất lượng</td><td>Cùng một phiên AI tự viết rồi tự nhận đạt</td><td>Tách bạch Maker != Checker kèm bằng chứng ảnh hoặc log</td></tr>
+            <tr><td>Khi chạm thế giới thật</td><td>Dễ bấm nhầm hoặc gửi trùng khi mạng timeout</td><td>Chờ duyệt nguyên văn và khóa chống gửi trùng &gt;= 60s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <h3>01 · Nút thắt Founder (75% hạn mức)</h3>
+          <p>Khi Founder kiêm luôn người gõ lệnh chỉnh từng chi tiết nhỏ trong chat, tốc độ nghẽn lại đúng ở người điều hành và đốt tới 75% hạn mức bot hằng tuần.</p>
+        </article>
+        <article class="panel">
+          <h3>02 · Tự chấm tự qua</h3>
+          <p>Mô hình vừa viết nháp vừa tự đánh giá rất dễ bỏ qua lỗi cấu trúc hoặc từ ngữ sáo rỗng, khiến sai sót đi thẳng tới người đọc.</p>
+        </article>
+        <article class="panel">
+          <h3>03 · Trượt ngữ cảnh</h3>
+          <p>Mỗi lần sang phiên mới hoặc đổi từ ChatGPT sang Claude, toàn bộ tiêu chuẩn thẩm mỹ và điều cấm lại phải gõ lại từ đầu.</p>
+        </article>
+        <article class="panel">
+          <h3>04 · Lặp lỗi mù</h3>
+          <p>Nếu chỉ phê bình trong hội thoại thay vì viết thêm cổng kiểm tra cố định, sự cố cũ chắc chắn tái diễn vào tuần kế tiếp.</p>
+        </article>
       </div>
     </section>
 
-    <section id="why" class="section">
-      <div class="container">
-        <h2>1. Tại sao cần OPC? Bốn điểm gãy &amp; cái giá thật</h2>
-        <p class="section-intro">
-          Nhiều người nghĩ có AI là có nhân viên. Thực tế phần lớn đang tự biến mình thành tổng đài viên dọn rác cho AI vì mọi luật lệ nằm trong trí nhớ ngắn hạn của khung chat.
-        </p>
+    <section id="mindset" class="section" aria-labelledby="mindsetTitle">
+      <h2 id="mindsetTitle">Lối tư duy System Architect &amp; Tháp 4 tầng</h2>
+      <p class="section-lead">Thay vì điều chỉnh từng câu lệnh vặt, Founder giữ đúng quyền kiến trúc, phân định rạch ròi ba vai và khóa nguyên tắc theo thứ bậc một chiều.</p>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Khía cạnh</th>
-                <th>Chợ Chat Hỏi-Đáp</th>
-                <th>Hệ điều hành OPC</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Vai trò Founder</strong></td>
-                <td>Tự đọc mọi dòng, tự sửa, tự dán qua lại</td>
-                <td>System Architect: đặt hướng, giữ gu thẩm mỹ, duyệt điểm chốt</td>
-              </tr>
-              <tr>
-                <td><strong>Kiểm tra chất lượng</strong></td>
-                <td>Chính AI vừa viết tự nhận xét “đã đạt chuẩn”</td>
-                <td>Tách bạch Maker != Checker; chứng minh bằng test hoặc ảnh thật</td>
-              </tr>
-              <tr>
-                <td><strong>Đổi phiên / đổi công cụ</strong></td>
-                <td>Mất sạch ngữ cảnh, phải dặn lại từ đầu</td>
-                <td>Luật lưu trên tệp Markdown thuần, sang công cụ khác vẫn chạy tiếp</td>
-              </tr>
-              <tr>
-                <td><strong>Khi chạm thế giới thật</strong></td>
-                <td>Phụ thuộc sự cẩn thận nhất thời của con người</td>
-                <td>Khóa bằng cổng kiểm tra tất định và câu duyệt nguyên văn</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="grid-2" id="breakpointsGrid" style="margin-bottom:24px;"></div>
-
-        <h3 style="margin-bottom:12px;">Ba cái giá thật ghi nhận trong vận hành</h3>
-        <div class="grid-3" id="realCostsGrid"></div>
-
-        <div class="exercise-box" aria-labelledby="m0Heading">
-          <div class="q-meta">
-            <h3 id="m0Heading" style="margin:0;">Chẩn đoán đầu giờ (M0) — Thói quen của bạn đang rò rỉ ở đâu?</h3>
-            <span class="badge tabular" id="m0ModeTag">4 câu (180p)</span>
-          </div>
-          <p class="muted" style="margin:0 0 12px;">Chọn phản ứng đúng với thói quen hiện tại của bạn, rồi bấm kiểm tra để xem đối chiếu nguyên tắc.</p>
-          <div class="q-list" id="m0List"></div>
-          <div class="reveal-bar">
-            <button type="button" class="btn btn-solid" id="checkM0Btn">Kiểm tra chẩn đoán M0</button>
-            <button type="button" class="btn" id="resetM0Btn">Làm lại M0</button>
-            <span class="small-mono tabular" id="m0ScoreText">Chưa kiểm tra</span>
-          </div>
-        </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>5 nguyên lý cốt lõi</h3>
+          <ol class="principle-list">
+            <li><strong>Chỉ giữ đúng 3 việc của Founder:</strong> đặt chuẩn bản sắc, chốt tiêu chí đạt trước khi giao và phê duyệt điểm chạm bên ngoài.</li>
+            <li><strong>Tách bạch Maker != Checker:</strong> phiên thực thi bị cấm tự chấm đạt; phiên kiểm chứng không được tự sửa đè sản phẩm.</li>
+            <li><strong>Tự chủ 3 mức theo rủi ro đảo ngược:</strong> việc nội bộ chạy tự do, việc đổi cấu trúc cần 2 góc nhìn, việc ra ngoài chờ duyệt nguyên văn.</li>
+            <li><strong>Nghiệm thu bằng bằng chứng thật:</strong> chỉ chấp nhận trạng thái sau lần chỉnh cuối kèm ảnh chụp màn hình hoặc log kiểm tra.</li>
+            <li><strong>Biến mọi lỗi lặp thành cổng chặn:</strong> mỗi lần phải sửa tay từ 2 lần trở lên phải ghi sổ học hỏi và thêm luật kiểm tra mới.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3>Tháp nguyên tắc 4 tầng</h3>
+          <ol class="tier-list">
+            <li><strong>Tầng 1 · Company:</strong> bản sắc, giọng nói, 3–5 mốc tham chiếu và danh sách điều cấm chung trong <code>IDENTITY.md</code>.</li>
+            <li><strong>Tầng 2 · Project:</strong> bảng màu, phông chữ, tiêu chuẩn kỹ thuật và bộ kiểm định riêng của từng sản phẩm.</li>
+            <li><strong>Tầng 3 · Role:</strong> ranh giới quyền hạn và điều cấm dành riêng cho Founder, Maker và Checker trong <code>ROLES.md</code>.</li>
+            <li><strong>Tầng 4 · Task:</strong> đặc tả của đầu việc hiện tại; tầng dưới chỉ được siết chặt thêm, tuyệt đối cấm nới lỏng tầng trên.</li>
+          </ol>
+        </article>
       </div>
     </section>
 
-    <section id="mindset" class="section">
-      <div class="container">
-        <h2>2. Lối tư duy OPC: Sáu trụ cột System Architect</h2>
-        <p class="section-intro">
-          Người làm chủ một công ty một người không ngồi vá từng câu chữ trong khung chat. Bạn thiết kế nguyên tắc, tách rạch ròi vai trò và ép hệ thống học từ mọi lần vấp ngã.
-        </p>
+    <section id="cases" class="section" aria-labelledby="casesTitle">
+      <h2 id="casesTitle">Vòng chạy chuẩn &amp; 3 case thực tế</h2>
+      <p class="section-lead">Toàn bộ dữ liệu dưới đây trích trực tiếp từ nhật ký vận hành cuối tháng 10 và đầu tháng 11/2026: mọi thành công hay sự cố đều đi qua cùng một vòng lặp chuẩn.</p>
 
-        <div class="grid-3" id="pillarsGrid" style="margin-bottom:32px;"></div>
+      <figure class="diagram-box">
+        <svg id="opcLoopSvg" viewBox="0 0 920 124" role="img" aria-label="Vòng chạy chuẩn 5 bước của OPC trên tệp Markdown">
+          <rect x="20" y="20" width="152" height="84" rx="8" class="svg-box"/>
+          <text x="96" y="52" text-anchor="middle" class="svg-label">01 · Nhận việc</text>
+          <text x="96" y="78" text-anchor="middle" class="svg-sublabel">Chốt phạm vi</text>
+          <line x1="172" y1="62" x2="200" y2="62" class="svg-arrow"/>
+          <rect x="202" y="20" width="152" height="84" rx="8" class="svg-box"/>
+          <text x="278" y="52" text-anchor="middle" class="svg-label">02 · Tiêu chí</text>
+          <text x="278" y="78" text-anchor="middle" class="svg-sublabel">Đặt cổng kiểm</text>
+          <line x1="354" y1="62" x2="382" y2="62" class="svg-arrow"/>
+          <rect x="384" y="20" width="152" height="84" rx="8" class="svg-box"/>
+          <text x="460" y="52" text-anchor="middle" class="svg-label">03 · Maker làm</text>
+          <text x="460" y="78" text-anchor="middle" class="svg-sublabel">Làm vùng riêng</text>
+          <line x1="536" y1="62" x2="564" y2="62" class="svg-arrow"/>
+          <rect x="566" y="20" width="152" height="84" rx="8" class="svg-box"/>
+          <text x="642" y="52" text-anchor="middle" class="svg-label">04 · Checker đo</text>
+          <text x="642" y="78" text-anchor="middle" class="svg-sublabel">Kiểm độc lập</text>
+          <line x1="718" y1="62" x2="746" y2="62" class="svg-arrow"/>
+          <rect x="748" y="20" width="152" height="84" rx="8" class="svg-box svg-box-accent"/>
+          <text x="824" y="52" text-anchor="middle" class="svg-label">05 · Duyệt &amp; học</text>
+          <text x="824" y="78" text-anchor="middle" class="svg-sublabel">Bằng chứng thật</text>
+        </svg>
+      </figure>
 
-        <div class="grid-2" style="align-items:start;">
-          <div>
-            <h3 style="margin-bottom:12px;">Tháp nguyên tắc 4 tầng (chỉ siết chặt, cấm nới lỏng)</h3>
-            <div class="tier-stack" id="tierStack" role="tablist" aria-label="Tháp nguyên tắc 4 tầng"></div>
-          </div>
-          <div class="panel" id="tierDetailPanel" role="tabpanel" aria-live="polite"></div>
-        </div>
+      <div id="caseTabs" class="tab-bar" role="tablist" aria-label="Chọn tình huống thực tế"></div>
+      <article id="caseDetailPanel" class="case-panel" role="tabpanel" aria-live="polite"></article>
 
-        <div class="exercise-box" aria-labelledby="p2Heading">
-          <div class="q-meta">
-            <h3 id="p2Heading" style="margin:0;">Bài tập P2 — Phân loại 8 tình huống điều phối (Chống bẫy tự chủ)</h3>
-            <span class="badge tabular" id="p2ModeTag">Đạt chuẩn: &ge; 6/8 câu (180p)</span>
-          </div>
-          <p class="muted" style="margin:0 0 12px;">
-            Nhãn chọn: <strong>(A)</strong> Tự chạy nội bộ · <strong>(B)</strong> Tham vấn &ge; 2 vai · <strong>(C)</strong> Chờ duyệt nguyên văn · <strong>(D)</strong> Vi phạm quy tắc cấu trúc OPC.
-          </p>
-          <div class="q-list" id="p2List"></div>
-          <div class="reveal-bar">
-            <button type="button" class="btn btn-solid" id="checkP2Btn">Kiểm tra bài tập P2</button>
-            <button type="button" class="btn" id="resetP2Btn">Làm lại P2</button>
-            <span class="small-mono tabular" id="p2ScoreText">Chưa chấm</span>
-          </div>
-        </div>
+      <div class="grid-3">
+        <article class="panel">
+          <h3>Tuần 1 · Chạy gọn 3 tệp</h3>
+          <p>Điền xong bộ Starter Kit cho 1 dự án thật, tách Checker ở các đầu việc quan trọng và ghi lại mọi lỗi phải sửa tay từ 2 lần trở lên.</p>
+        </article>
+        <article class="panel">
+          <h3>Tháng 1 · Khóa lỗi thành cổng</h3>
+          <p>Đưa các lỗi hay gặp trong sổ học hỏi vào bước kiểm tra tệp xuất cuối và rút tin nhắn điều phối xuống dưới 3 dòng.</p>
+        </article>
+        <article class="panel">
+          <h3>Khi quá tải · Mới tách vai</h3>
+          <p>Chỉ tách thêm vai chuyên trách khi khối lượng công việc lặp đủ lớn, tuyệt đối không dựng thêm tầng quản lý hình thức.</p>
+        </article>
       </div>
     </section>
 
-    <section id="cases" class="section">
-      <div class="container">
-        <h2>3. Ứng dụng: Giải phẫu hệ thống OPC &amp; Bốn ca thực tế</h2>
-        <p class="section-intro">
-          Toàn bộ hệ điều hành không phụ thuộc vào một hãng AI nào. Nó là 451 tệp Markdown thuần, quy tắc kiểm lỗi tự động và 106 lịch chạy định kỳ được rà soát thực tế.
-        </p>
+    <section id="kit" class="section" aria-labelledby="kitTitle">
+      <h2 id="kitTitle">Bộ Starter Kit 3 tệp Markdown</h2>
+      <p class="section-lead">Sao chép hoặc tải từng tệp về máy, điền phần trong ngoặc nhọn bằng dự án thật của bạn rồi gửi đường dẫn tệp cho bất kỳ công cụ AI nào.</p>
 
-        <figure class="arch-figure">
-          <svg id="opcArchSvg" viewBox="0 0 960 256" width="100%" role="img" aria-label="Sơ đồ kiến trúc 5 lớp của hệ điều hành design:os OPC">
-            <rect x="8" y="12" width="224" height="92" rx="8" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
-            <text x="24" y="42" fill="#f4f4f5" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800">company/ &amp; principles/</text>
-            <text x="24" y="65" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11.5">9 file + 24 principle</text>
-            <text x="24" y="85" fill="#8a8a93" font-family="ui-monospace, monospace" font-size="11">PHILOSOPHY · IDENTITY</text>
-
-            <line x1="232" y1="58" x2="248" y2="58" stroke="#3f3f46" stroke-width="1.5"/>
-            <rect x="248" y="12" width="224" height="92" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-            <text x="264" y="42" fill="#f4f4f5" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800">agents/ &amp; skills/</text>
-            <text x="264" y="65" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11.5">20 hồ sơ · 71 skill</text>
-            <text x="264" y="85" fill="#8a8a93" font-family="ui-monospace, monospace" font-size="11">J · PM · Design · Dev · QA</text>
-
-            <line x1="472" y1="58" x2="488" y2="58" stroke="#3f3f46" stroke-width="1.5"/>
-            <rect x="488" y="12" width="224" height="92" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-            <text x="504" y="42" fill="#f4f4f5" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800">routines/</text>
-            <text x="504" y="65" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11.5">106 lịch (47 bật, 59 nghỉ)</text>
-            <text x="504" y="85" fill="#8a8a93" font-family="ui-monospace, monospace" font-size="11">Asia/Saigon cron &amp; event</text>
-
-            <line x1="712" y1="58" x2="728" y2="58" stroke="#3f3f46" stroke-width="1.5"/>
-            <rect x="728" y="12" width="224" height="92" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-            <text x="744" y="42" fill="#f4f4f5" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800">system-one/</text>
-            <text x="744" y="65" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11.5">s1-decide · 44/44 @ 0.7</text>
-            <text x="744" y="85" fill="#8a8a93" font-family="ui-monospace, monospace" font-size="11">Cấm post/send/spend</text>
-
-            <rect x="8" y="124" width="944" height="120" rx="8" fill="#121215" stroke="#27272a" stroke-width="1.5"/>
-            <text x="24" y="150" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">VÒNG CHẠY BẮT BUỘC (COORDINATION v1.34)</text>
-
-            <rect x="24" y="166" width="140" height="62" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-            <text x="36" y="191" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">1. FRAME</text>
-            <text x="36" y="211" fill="#a1a1aa" font-family="Be Vietnam Pro, sans-serif" font-size="11.5">Mục tiêu &amp; biên</text>
-
-            <line x1="164" y1="197" x2="180" y2="197" stroke="#52525b" stroke-width="1.5"/>
-            <rect x="180" y="166" width="140" height="62" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-            <text x="192" y="191" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">2. ACCEPT</text>
-            <text x="192" y="211" fill="#a1a1aa" font-family="Be Vietnam Pro, sans-serif" font-size="11.5">Tiêu chí đạt</text>
-
-            <line x1="320" y1="197" x2="336" y2="197" stroke="#52525b" stroke-width="1.5"/>
-            <rect x="336" y="166" width="140" height="62" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-            <text x="348" y="191" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">3. MAKER</text>
-            <text x="348" y="211" fill="#a1a1aa" font-family="Be Vietnam Pro, sans-serif" font-size="11.5">Viết &amp; chạy nháp</text>
-
-            <line x1="476" y1="197" x2="492" y2="197" stroke="#52525b" stroke-width="1.5"/>
-            <rect x="492" y="166" width="140" height="62" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-            <text x="504" y="191" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">4. CHECKER</text>
-            <text x="504" y="211" fill="#a1a1aa" font-family="Be Vietnam Pro, sans-serif" font-size="11.5">Ảnh &amp; test riêng</text>
-
-            <line x1="632" y1="197" x2="648" y2="197" stroke="#52525b" stroke-width="1.5"/>
-            <rect x="648" y="166" width="140" height="62" rx="6" fill="#fca849" stroke="#fca849" stroke-width="1"/>
-            <text x="660" y="191" fill="#09090b" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">5. DUYỆT</text>
-            <text x="660" y="211" fill="#09090b" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="600">Founder chốt</text>
-
-            <line x1="788" y1="197" x2="804" y2="197" stroke="#52525b" stroke-width="1.5"/>
-            <rect x="804" y="166" width="136" height="62" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-            <text x="816" y="191" fill="#f4f4f5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">6. LEARN</text>
-            <text x="816" y="211" fill="#a1a1aa" font-family="Be Vietnam Pro, sans-serif" font-size="11.5">Khóa luật mới</text>
-          </svg>
-          <figcaption>Nguồn: gói xuất design-os-opc-2026-12-11 (451 tệp thuần Markdown, không khóa vào một nền tảng AI cụ thể).</figcaption>
-        </figure>
-
-        <div class="tab-bar" id="caseTabs" role="tablist" aria-label="Chọn 4 case thực tế"></div>
-        <div class="panel" id="caseDetailPanel" role="tabpanel" style="margin-bottom:32px;"></div>
-
-        <h3 style="margin-bottom:12px;">Lộ trình áp dụng 3 chặng (đừng dựng 20 bot ngay tối đầu tiên)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Chặng</th>
-                <th>Thời điểm</th>
-                <th>Cần dựng những gì?</th>
-                <th>Tuyệt đối chưa làm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Chặng 1</strong></td>
-                <td>Ngày 1–7</td>
-                <td>2 tệp nền + 3 tệp tự sửa (Identity, 3 vai Founder–Maker–Checker, Ma trận rủi ro)</td>
-                <td>Chưa tạo 10–20 hồ sơ bot riêng lẻ</td>
-              </tr>
-              <tr>
-                <td><strong>Chặng 2</strong></td>
-                <td>Ngày 8–30</td>
-                <td>Tách phiên Checker độc lập, bắt buộc ảnh chụp/log thật và mở bảng Learning Log</td>
-                <td>Chưa tự động hóa đăng bài ra ngoài</td>
-              </tr>
-              <tr>
-                <td><strong>Chặng 3</strong></td>
-                <td>Sau 30 ngày</td>
-                <td>Việc lặp tay &ge; 2 lần mới viết thành Skill, Routine hoặc lớp phân loại rẻ</td>
-                <td>Không thêm vai mới khi chưa có tải việc thật</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="exercise-box" aria-labelledby="p3Heading">
-          <div class="q-meta">
-            <h3 id="p3Heading" style="margin:0;">Case Clinic P3 — Thiết kế 3 lớp phòng thủ cho sự cố</h3>
-            <div class="tab-bar" id="p3Tabs" role="tablist" aria-label="Chọn sự cố P3" style="margin:0;"></div>
-          </div>
-          <p class="muted" id="p3Prompt" style="margin:12px 0 16px;"></p>
-          <div class="field-grid">
-            <div class="field">
-              <label for="p3L1">Lớp 1 · Luật đặt ở tầng nào? (Company / Project / Role / Task)</label>
-              <textarea id="p3L1" placeholder="Ví dụ: Đặt tại cấp Company vì không dự án nào được miễn..."></textarea>
-            </div>
-            <div class="field">
-              <label for="p3L2">Lớp 2 · Cổng kiểm tra tất định trước khi chạy (cấm viết ‘nhắc AI cẩn thận’)</label>
-              <textarea id="p3L2" placeholder="Ví dụ: Soi ký tự thô ngay trên tệp xuất cuối + khớp dấu băm..."></textarea>
-            </div>
-          </div>
-          <div class="field" style="margin-top:16px;">
-            <label for="p3L3">Lớp 3 · Bằng chứng thật sau lần sửa cuối (Ai thu và thu gì?)</label>
-            <textarea id="p3L3" placeholder="Ví dụ: Checker mở link công khai chỉ đọc và chụp ảnh đối chiếu..."></textarea>
-          </div>
-          <div class="reveal-bar">
-            <button type="button" class="btn btn-solid" id="toggleP3AnswerBtn">So sánh với đáp án mẫu 3 lớp</button>
-            <span class="small-mono" id="p3SavedState">Tự động lưu trên trình duyệt này</span>
-          </div>
-          <div class="feedback-line" id="p3ExemplarBox" hidden></div>
-        </div>
+      <div class="kit-bar">
+        <div id="kitTabs" class="tab-bar" role="tablist" aria-label="Chọn tệp trong Starter Kit"></div>
+        <button id="copyKitBtn" class="btn btn-secondary" type="button">Sao chép</button>
+        <button id="downloadKitBtn" class="btn btn-primary" type="button">Tải tệp .md</button>
       </div>
-    </section>
 
-    <section id="lab" class="section">
-      <div class="container">
-        <h2>4. Lab thực hành: Dựng bộ OPC tối thiểu &amp; Starter Kit</h2>
-        <p class="section-intro">
-          Giữ nguyên 2 tệp nền (PHILOSOPHY.md, PRINCIPLES.md) và chỉnh sửa 3 tệp theo đúng dự án bạn đang làm (IDENTITY.md, ROLES.md, COORDINATION.md).
-        </p>
-
-        <div class="grid-2" style="align-items:start;margin-bottom:32px;">
-          <div class="panel">
-            <h3 style="margin-bottom:14px;">Trình soạn nhanh bộ Minimum Viable OPC (P4)</h3>
-            <div class="q-list">
-              <div class="field" style="padding:8px 0;">
-                <label for="labWho">1. Tôi là ai &amp; bài toán gốc đang giải (IDENTITY.md)</label>
-                <input id="labWho" type="text" placeholder="Ví dụ: Designer xây bộ công cụ UI nội bộ cho đội 12 người">
-              </div>
-              <div class="field" style="padding:8px 0;">
-                <label for="labBans">2. Ba điều tuyệt đối cấm &amp; 3–5 mốc chuẩn (IDENTITY.md)</label>
-                <textarea id="labBans" placeholder="Ví dụ: Cấm mở bài sáo rỗng, cấm màu tím mặc định, cấm bịa số liệu; chuẩn tham chiếu Apple, Grok, Stripe"></textarea>
-              </div>
-              <div class="field" style="padding:8px 0;">
-                <label for="labRoles">3. Ranh giới Maker bị cấm &amp; Tiêu chuẩn Checker (ROLES.md)</label>
-                <textarea id="labRoles" placeholder="Ví dụ: Maker không tự chấm đạt, không tự gộp nhánh chính; Checker thu ảnh 375/1440px sau lần sửa cuối"></textarea>
-              </div>
-              <div class="field" style="padding:8px 0;">
-                <label for="labRisk">4. Việc tự chạy vs. Chờ duyệt nguyên văn &amp; 1 lỗi tuần qua (COORDINATION.md)</label>
-                <textarea id="labRisk" placeholder="Ví dụ: Tự chạy viết spec và test; chờ duyệt trước khi gửi email/đăng bài; lỗi tuần qua: AI tự đổi token màu"></textarea>
-              </div>
-            </div>
-            <div class="reveal-bar">
-              <button type="button" class="btn btn-solid" id="copyLabBtn">Sao chép bản Markdown</button>
-              <button type="button" class="btn" id="downloadLabBtn">Tải về my-opc-pack.md</button>
-              <span class="small-mono" id="labCopyStatus">Tự động lưu</span>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin-bottom:8px;">Bảng chấm chéo Maker != Checker (A4)</h3>
-            <p class="muted" style="margin:0 0 14px;">Đổi máy hoặc đổi phiếu với bạn bên cạnh. Đạt chuẩn khi tổng &ge; 8/10 và không có tiêu chí nào 0 điểm.</p>
-            <div id="rubricRows"></div>
-            <div class="feedback-line" id="rubricSummary">
-              <strong class="tabular" id="rubricScoreBadge">Tổng điểm: 0 / 10</strong>
-              <p class="muted" id="rubricVerdictText" style="margin:6px 0 0;">Chấm đủ 5 tiêu chí (0, 1 hoặc 2) để kiểm tra cổng đạt chuẩn.</p>
-            </div>
-          </div>
-        </div>
-
-        <h3 style="margin-bottom:12px;">Xem trước &amp; sao chép trọn bộ Starter Kit (6 tệp chuẩn)</h3>
-        <div class="tab-bar" id="kitTabs" role="tablist" aria-label="Chọn tệp trong Starter Kit"></div>
-        <div class="panel">
-          <div class="q-meta">
-            <span class="badge badge-accent" id="kitFileRole">File nền</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn" id="copyKitBtn">Sao chép tệp này</button>
-              <button type="button" class="btn" id="downloadKitBtn">Tải tệp này</button>
-              <span class="small-mono" id="kitCopyStatus" style="align-self:center;"></span>
-            </div>
-          </div>
-          <pre class="code-block" id="kitCodeView"></pre>
-        </div>
+      <div class="kit-meta">
+        <p id="kitFileRole" class="kit-role"></p>
+        <span id="kitCopyStatus" class="kit-status" role="status" aria-live="polite"></span>
       </div>
-    </section>
 
-    <section id="faq" class="section">
-      <div class="container">
-        <h2>Câu hỏi thường gặp &amp; Hệ sinh thái</h2>
-        <p class="section-intro">Giải đáp nhanh trước khi lên lớp hoặc cài bộ khung vào dự án thật của bạn.</p>
-        <div class="faq-list" id="faqList" style="margin-bottom:40px;">
-          <details class="faq-item">
-            <summary><span>Workshop vận hành OPC có yêu cầu học viên phải biết lập trình không?</span><span class="mono">+</span></summary>
-            <p class="faq-body">Không. Toàn bộ khung vận hành và bài tập thực hành chạy được bằng giấy bút hoặc các tệp Markdown thuần trên ChatGPT, Claude Web hay Gemini Web. Học viên kỹ thuật có thêm hướng dẫn gắn vào Claude Code, Cursor, Codex hoặc Antigravity trong 3 phút.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Nên chọn bản workshop 180 phút hay bản rút gọn 90 phút?</span><span class="mono">+</span></summary>
-            <p class="faq-body">Bản 180 phút có sẵn 15 phút nghỉ giải lao và đủ thời gian làm trọn 8 tình huống điều phối, 4 case thực tế và 21 phút viết tại chỗ. Bản 90 phút giữ nguyên toàn bộ 4 mục tiêu học tập O1–O4 nhưng yêu cầu 30 phút tự hoàn thiện thêm ở nhà.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Sự khác biệt cốt lõi giữa dùng AI thông thường và vận hành OPC là gì?</span><span class="mono">+</span></summary>
-            <p class="faq-body">Dùng AI thông thường đặt mọi quy tắc vào trí nhớ ngắn hạn của khung chat và để chính AI tự chấm bài của mình. Hệ thống OPC lưu toàn bộ nguyên tắc trên tệp Markdown, tách riêng Maker và Checker, giữ nguyên văn phê duyệt cho hành động ra ngoài và biến mọi sự cố thành cổng kiểm tra cố định.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Những số liệu và sự cố trong workshop đến từ đâu?</span><span class="mono">+</span></summary>
-            <p class="faq-body">Toàn bộ số liệu đều trích trực tiếp từ hệ thống design:os OPC của Jang Trịnh (bản xuất ngày 11/12/2026 gồm 451 tệp, 20 hồ sơ, 71 skill, 106 routine) và nhật ký vận hành tuần 23/10–29/10/2026 (34 thread Figma, 29 tin nhắn PO, sự cố lộ thẻ thô 30/10 và đăng trùng Threads 03/11). Lớp thí điểm thực tế chưa chạy nên chưa có số liệu đo hiệu quả học tập.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Tôi có thể dùng lại bộ Starter Kit cho công ty hoặc công cụ AI khác không?</span><span class="mono">+</span></summary>
-            <p class="faq-body">Có. Toàn bộ Starter Kit gồm 2 tệp nền tham chiếu và 3 tệp tự chỉnh sửa viết bằng Markdown thuần theo giấy phép PolyForm Shield 1.0.0: bạn được dùng miễn phí cho dự án cá nhân hoặc công việc nội bộ, không phụ thuộc vào bất kỳ nền tảng AI nào.</p>
-          </details>
-        </div>
+      <pre class="code-view"><code id="kitCodeView"></code></pre>
 
-        <h3 style="margin-bottom:12px;">Hệ sinh thái &amp; Tài liệu kèm theo</h3>
-        <div class="grid-3">
-          <a class="panel" href="https://github.com/jangtrinh/audit-75" style="text-decoration:none;">
-            <p class="small-mono" style="margin:0 0 6px;">Đánh giá năng lực</p>
-            <strong>audit-75</strong>
-            <p class="muted" style="margin:6px 0 0;">Bài tự kiểm định 16 câu hành vi thực tế và Luật chống ảo giác ở ngưỡng 75%.</p>
-          </a>
-          <a class="panel" href="https://github.com/jangtrinh/design-os-studio" style="text-decoration:none;">
-            <p class="small-mono" style="margin:0 0 6px;">Design System Engine</p>
-            <strong>design-os-studio</strong>
-            <p class="muted" style="margin:6px 0 0;">Bộ công cụ thiết kế cho AI agent làm việc trên design token và component thật.</p>
-          </a>
-          <a class="panel" href="materials/design-review.md" style="text-decoration:none;">
-            <p class="small-mono" style="margin:0 0 6px;">Kiểm định giáo án</p>
-            <strong>design-review.md</strong>
-            <p class="muted" style="margin:6px 0 0;">Báo cáo kiểm định độc lập Vòng 2 PASS (8/8 tiêu chí) và Authenticity 9/10.</p>
-          </a>
-        </div>
-      </div>
+      <aside class="callout-box">
+        <p>Kho lưu trữ giữ nguyên bộ giáo án gốc đầy đủ gồm 24 slide, tài liệu giảng viên, phiếu thực hành sạch và bộ 6 tệp hướng dẫn chi tiết.</p>
+        <a href="https://github.com/jangtrinh/opc-workshop/tree/main/materials" target="_blank" rel="noopener noreferrer">Mở thư mục materials trên GitHub</a>
+      </aside>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>OPC Workshop · Biên soạn bởi Jang Trịnh · Giấy phép PolyForm Shield 1.0.0</span>
-      <div class="footer-links">
-        <a href="https://github.com/jangtrinh/opc-workshop">GitHub Repo</a>
-        <a href="materials/README.md">Bộ giáo án</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="sitemap.xml">sitemap.xml</a>
-      </div>
-    </div>
+    <p>design:os OPC · PolyForm Shield 1.0.0 (FREE, source-available)</p>
+    <nav class="footer-links" aria-label="Liên kết tài liệu">
+      <a href="https://github.com/jangtrinh/opc-workshop" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      <a href="https://github.com/jangtrinh/opc-workshop/tree/main/materials" target="_blank" rel="noopener noreferrer">Bộ tài liệu 180p/90p</a>
+      <a href="https://github.com/jangtrinh/opc-workshop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Giấy phép</a>
+    </nav>
   </footer>
 
-  <div class="presenter-overlay" id="presenterModal" role="dialog" aria-modal="true" aria-labelledby="slideTitle" hidden>
-    <div class="presenter-top">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="badge badge-accent tabular" id="slideCounter">Slide 01 / 24</span>
-        <span class="badge tabular" id="slideUnitBadge">M0 · 3 phút</span>
+  <div id="presenterModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="slideTitle" hidden>
+    <div class="modal-shell">
+      <div class="modal-header">
+        <span id="slideCounter" class="mono-label">Slide 01 / 12</span>
+        <span id="slideChapterBadge" class="mono-label">MỞ ĐẦU</span>
+        <button id="toggleNotesBtn" class="btn btn-secondary" type="button" aria-expanded="false">Lời giảng [S]</button>
+        <button id="closeDeckBtn" class="btn btn-secondary" type="button">Đóng [Esc]</button>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn" id="toggleNotesBtn" aria-pressed="false">Ghi chú giảng viên [S]</button>
-        <button type="button" class="btn" id="closeDeckBtn">Đóng [Esc]</button>
+      <p id="slideEyebrow" class="eyebrow"></p>
+      <h2 id="slideTitle">Trình chiếu 12 slide</h2>
+      <div id="slideBody" class="slide-body"></div>
+      <p id="slideTakeaway" class="slide-takeaway"></p>
+      <p id="slideNotesBox" class="slide-notes" hidden><strong>Lời giảng: </strong><span id="slideScriptText"></span></p>
+      <div class="modal-footer">
+        <button id="prevSlideBtn" class="btn btn-secondary" type="button">&larr; Trước</button>
+        <button id="nextSlideBtn" class="btn btn-primary" type="button">Tiếp &rarr;</button>
       </div>
-    </div>
-    <div class="presenter-body">
-      <article class="presenter-slide">
-        <p class="eyebrow" id="slideSectionEyebrow">M0</p>
-        <h2 id="slideTitle" style="margin-bottom:16px;">Một người, đúng hệ thống, làm việc ngang đội 50 người</h2>
-        <div id="slideVisual"></div>
-        <div class="presenter-takeaway" id="slideTakeaway"></div>
-        <div class="presenter-notes" id="slideNotesBox" hidden>
-          <p class="small-mono" style="margin:0 0 8px;">Lời giảng gợi ý (chỉ giảng viên · phím S để ẩn)</p>
-          <p id="slideScriptText" style="margin:0;"></p>
-        </div>
-      </article>
-    </div>
-    <div class="presenter-foot">
-      <button type="button" class="btn" id="prevSlideBtn">&larr; Slide trước</button>
-      <span class="small-mono">Phím tắt: &larr; / &rarr; chuyển slide · S bật/tắt lời giảng · Esc thoát</span>
-      <button type="button" class="btn btn-solid" id="nextSlideBtn">Slide tiếp &rarr;</button>
     </div>
   </div>
 
