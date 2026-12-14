@@ -1,0 +1,521 @@
+blueprint_version: "1.0.0"
+status: draft
+
+course:
+  id: "opc-operations-workshop-v1"
+  title: "Vận Hành OPC (One-Person Company): Từ Chat AI Cảm Tính Đến Hệ Điều Hành Một Người"
+  topic: "Lối tư duy System Architect, lý do cần hệ điều hành OPC, và cách dựng + vận hành hệ thống thực tế qua case thật"
+  purpose: >
+    Giúp học viên chuyển từ việc nhắn tin rời rạc với AI (cách làm thủ công dễ đứt gãy)
+    sang vận hành một One-Person Company (OPC) có kỷ luật: tách vai Maker khác Checker,
+    phân tầng nguyên tắc 4 lớp, đặt cổng duyệt rủi ro trước khi chạm thế giới thật,
+    và khép vòng học hỏi từ lỗi sai bằng kiểm tra tự động.
+  scope_exclusions:
+    - "Không dạy mẹo viết prompt rời rạc hay danh sách công cụ AI chạy theo trend."
+    - "Không yêu cầu học viên phải biết lập trình sâu mới làm được (có nhánh thực hành bằng văn bản thuần và giấy bút)."
+    - "Không dạy cách tự động đăng bài, spam, hay bỏ qua quyền kiểm soát của con người với hành động ra ngoài."
+    - "Không công bố cam kết kết quả học tập hay số liệu doanh thu chưa qua thực nghiệm."
+  language: "vi-VN (giữ nguyên thuật ngữ kỹ thuật tiếng Anh thông dụng: taste, spec, gate, guardrail, lint, routine, worktree, leverage, idempotency)"
+  locale_and_curriculum: "VN adult professional workshop; standalone non-accredited practical workshop (không thuộc chương trình giáo dục phổ thông)"
+
+learner_profile:
+  stage: "S5"
+  grade: "not_applicable (chương trình bồi dưỡng thực hành cho người đi làm, không thuộc bậc học phổ thông)"
+  age_range: "22-45"
+  learner_role: "Designer, Product Manager, Tech Lead, Indie Maker, Solo Founder đang dùng AI hằng ngày cho công việc hoặc sản phẩm riêng"
+  prior_knowledge:
+    known_skills:
+      - "Đã từng dùng ít nhất một công cụ AI (ChatGPT, Claude, Cursor, Grok hoặc Gemini) để tạo nội dung, thiết kế, phân tích hoặc viết mã."
+      - "Có trải nghiệm thực tế về sản phẩm, vận hành hoặc tự làm dự án cá nhân."
+    diagnostic_task: "M0-D1..D4 (4 tình huống chẩn đoán đầu giờ về sự cố AI lặp lỗi, tự chấm bài, hỏi xin phép sai chỗ và thử chạy lại khi chưa kiểm tra trạng thái)."
+    diagnostic_evidence: "unknown_until_observed (thu trực tiếp qua phiếu đầu giờ của từng lớp trước khi vào U1)"
+  access_needs_and_accommodations:
+    - "Tách riêng hai nhánh thao tác: dùng máy tính với bộ file Markdown hoặc dùng giấy bút với bộ phiếu in sẵn."
+    - "Hỗ trợ người học không rành thuật ngữ kỹ thuật bằng bảng quy đổi sang ngôn ngữ vận hành đời thường."
+    - "Cho phép trả lời miệng hoặc thảo luận cặp khi chấm chéo nếu học viên gặp khó khăn gõ phím nhanh."
+    - "Đặt sẵn nhịp giải lao 15 phút ở giữa buổi 180 phút để giảm quá tải nhận thức."
+  motivation_and_goals:
+    - "Giảm thời gian tự tay chắp vá lỗi do AI sinh ra hoặc phải nhắc lại quy tắc cũ nhiều lần."
+    - "Biết cách đóng gói gu thẩm mỹ (taste), nguyên tắc làm việc và tiêu chuẩn kiểm tra thành hệ thống dùng lại được."
+    - "Mang về ngay một bộ Minimum Viable OPC gọn nhẹ áp dụng được từ ngày hôm sau."
+
+constraints:
+  delivery_mode: "Workshop trực tiếp tại lớp hoặc trực tuyến tương tác (có bản rút gọn 90 phút)"
+  group_size: "12-30 học viên (chia cặp 2 người khi chấm chéo; tối đa 15 cặp)"
+  facilitator_and_supervision: "1 giảng viên chính (Jang Trịnh) hướng dẫn và mở demo từ kho design:os OPC an toàn; 1 trợ giảng hỗ trợ kỹ thuật khi lớp > 20 người"
+  contact_minutes: 180
+  independent_minutes: 15
+  followup_minutes: 15
+  materials_and_device_access:
+    - "Tài liệu giảng viên: slides-and-script.md, facilitator-guide.md"
+    - "Tài liệu học viên: learner-workbook.md (bản in hoặc PDF/Markdown không chứa đáp án)"
+    - "Bộ mẫu khởi động: starter-kit/ (6 file Markdown mở bằng bất kỳ trình soạn thảo nào)"
+    - "Máy chiếu/màn hình chia sẻ cho phần demo cấu trúc file thật của design:os OPC"
+    - "Bút và giấy A4 dự phòng cho học viên không mang laptop hoặc mất mạng"
+
+assumptions:
+  - "Giả định có thể đảo ngược 1: Thời lượng chuẩn là 180 phút (gồm 15 phút nghỉ giữa giờ). Có sẵn bản cắt gọn 90 phút giữ nguyên O1–O4 nhưng yêu cầu thêm 30 phút tự hoàn thiện về nhà (15p chốt bộ starter-kit, 10p hoàn tất M0-D2/D4 và P2 câu 4/7/8, 5p chuẩn bị đối chiếu)."
+  - "Giả định có thể đảo ngược 2: Đối tượng mặc định là người đi làm đã dùng AI ở mức cơ bản trở lên; nếu lớp hoàn toàn mới với AI, giảng viên dùng thêm 5 phút mở đầu ở M0 để minh họa một phiên AI thông thường."
+  - "Giả định có thể đảo ngược 3: Các bài tập trong lớp chạy được 100% không cần kết nối API trả phí; học viên không phải cài CLI hay cấu hình bot ngay trong 3 tiếng."
+  - "Giả định có thể đảo ngược 4: Tuổi của học viên (22-45) không đồng nghĩa với trình độ hệ thống hóa giống nhau; M0 luôn đo năng lực khởi điểm thực tế của lớp."
+
+unresolved_questions:
+  - "Lớp sắp tới của Jang học trong 180 phút (3 tiếng) hay format 90 phút?"
+  - "Tỉ lệ học viên không viết code (designer, marketer, PM, chủ doanh nghiệp nhỏ) chiếm khoảng bao nhiêu phần trăm để cân bằng ví dụ lúc giảng U3?"
+  - "Học viên có mang laptop 100% để sửa trực tiếp thư mục starter-kit/ hay ưu tiên phát phiếu giấy?"
+
+curriculum_alignment:
+  jurisdiction: "not_applicable (workshop kỹ năng nghề nghiệp độc lập cho người lớn, không nằm trong khung chuẩn phổ thông)"
+  source_revision: "design-os-opc-2026-12-11"
+  source_locators:
+    - "design-os-opc-2026-12-11/"
+    - "Article/2026-10-29-po-ai-design-agent-workflow/article.md"
+  requirement_ids:
+    - "OPC-MINDSET"
+    - "OPC-WHY"
+    - "OPC-PRACTICE"
+    - "OPC-STARTER"
+  core_scope_limits:
+    - "Chỉ dạy cơ chế vận hành cốt lõi của OPC (triết lý, 4 tầng nguyên tắc, tách vai, cổng duyệt, vòng học hỏi) và bộ mẫu tối thiểu."
+    - "Không đi sâu vào cấu hình hạ tầng Linux box hay viết script Python tự động hoàn chỉnh trong 180 phút."
+  extension_topics:
+    - "Tách lớp phán đoán rẻ kiểu System One (s1-decide) cho các nhãn phân loại nội bộ."
+    - "Chuỗi 106 routine theo lịch cố định trên nền tảng vận hành dài hạn."
+  textbook_edition: "not_applicable"
+  textbook_page_crosswalk_status: "not_applicable"
+
+session_files:
+  - "README.md"
+  - "slides-and-script.md"
+  - "facilitator-guide.md"
+  - "learner-workbook.md"
+  - "starter-kit/PHILOSOPHY.md"
+  - "starter-kit/PRINCIPLES.md"
+  - "starter-kit/IDENTITY.md"
+  - "starter-kit/ROLES.md"
+  - "starter-kit/COORDINATION.md"
+  - "starter-kit/HOW-TO-RUN.md"
+  - "design-review.md"
+
+sources:
+  - id: "SRC1"
+    knowledge_source_id: "opc-philosophy"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/company/PHILOSOPHY.md"
+    edition_or_revision: "bundle-2026-12-11"
+    locator: "lines 1-31 (0-15 operating tenets, Principle hierarchy 16-19)"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-31)"
+    supported_statement: "15 nguyên lý vận hành OPC (Quality >= 8/9, Maker != Checker, J làm đầu mối chung, hệ thống hóa mọi việc lặp lại) và tháp nguyên tắc 4 tầng."
+    applicability_and_limits: "Tài liệu vận hành nội bộ của Jang Trịnh cho design:os; dùng làm mẫu thực tế, không tự động đúng với mọi mô hình công ty nhiều cổ đông."
+    review_status: "verified_local_read"
+  - id: "SRC2"
+    knowledge_source_id: "opc-principles"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/company/PRINCIPLES.md"
+    edition_or_revision: "v1.3 (2026-10-10)"
+    locator: "lines 1-27 (P1-P16, E1-E4)"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-27)"
+    supported_statement: "16 nguyên tắc công ty (P1-P16: Leverage Test, Gates before/guardrails during, Consult >= 2 roles, Model proposes code acts) và 4 nguyên tắc thực thi E1-E4."
+    applicability_and_limits: "Nguyên tắc thiết kế cho hệ thống có bot + kiểm tra tự động; cần hạ độ phức tạp khi áp dụng vào starter kit cho người mới."
+    review_status: "verified_local_read"
+  - id: "SRC3"
+    knowledge_source_id: "opc-identity"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/company/IDENTITY.md"
+    edition_or_revision: "v1.0 (approved 2026-11-09)"
+    locator: "lines 1-30"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-30)"
+    supported_statement: "Giọng văn, hệ niềm tin, chuẩn tham chiếu (Grok, Tesla, Apple, Samsung) và danh sách điều cấm cho Authenticity Gate."
+    applicability_and_limits: "Định nghĩa bản sắc riêng của Jang Trịnh; học viên phải tự viết lại bản sắc của chính mình."
+    review_status: "verified_local_read"
+  - id: "SRC4"
+    knowledge_source_id: "opc-coordination"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/company/COORDINATION.md"
+    edition_or_revision: "v1.34 (2026-11-14)"
+    locator: "lines 1-276 (Dispatch loop, Learning loop 6b, Visual proof, Route cost, Approval/Publishing rules)"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-276)"
+    supported_statement: "Vòng điều phối 7 bước, vòng học hỏi §6b, quy tắc bằng chứng hình ảnh, nguyên tắc chọn đường chi phí thấp trước và 8 sự cố thực tế đã thành lint kiểm tra."
+    applicability_and_limits: "Chi tiết kỹ thuật gắn với hạ tầng cũ trên Linux box cần được khái quát hóa thành mẫu độc lập công cụ cho học viên."
+    review_status: "verified_local_read"
+  - id: "SRC5"
+    knowledge_source_id: "opc-bundle-overview"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/README.md"
+    edition_or_revision: "2026-12-11 14:00 ICT (kèm MANIFEST.md, ROSTER.md, ROUTINES.md, CHANGES-since-2026-11-25.md)"
+    locator: "README lines 1-89; MANIFEST lines 1-80; ROSTER lines 1-32; ROUTINES lines 1-217"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full files read across bundle overview, manifest, roster, changes, and routines"
+    supported_statement: "Quy mô thực tế ngày 11/12/2026: 451 file, 20 hồ sơ (17 bot chuyên trách + 3 phòng chat dự án), 71 user skill + 24 thư mục principle-* trên đĩa tại principles/pstack-principles/ (README gốc ghi cũ là 23), 106 routine (47 bật, 59 tạm dừng), kiến trúc Markdown dùng lại trên Claude Code/Codex/Cursor."
+    applicability_and_limits: "Số liệu phản ánh ảnh chụp tại thời điểm xuất gói ngày 11/12/2026; nội dung prompt của 106 routine không nằm trong gói xuất."
+    review_status: "verified_local_read"
+  - id: "SRC6"
+    knowledge_source_id: "opc-system-one"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "design-os-opc-2026-12-11/system-one/SPEC.md"
+    edition_or_revision: "export 2026-11-25 (copied 2026-12-11)"
+    locator: "lines 1-31"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-31)"
+    supported_statement: "Tầng phán đoán rẻ System One cho các nhãn nội bộ (route_role, qa_kind, x_triage đạt 44/44 ở ngưỡng 0.7 trên 48 ca), lấy mẫu 10% kiểm chéo, cấm dùng cho post/send/delete/spend."
+    applicability_and_limits: "Cần bộ test chuẩn có nhãn trước khi bật chế độ quyết định tự động cho loại việc nội bộ."
+    review_status: "verified_local_read"
+  - id: "SRC7"
+    knowledge_source_id: "po-ai-workflow-case"
+    domain_or_pedagogy: "domain"
+    url_or_local_path: "Article/2026-10-29-po-ai-design-agent-workflow/article.md"
+    edition_or_revision: "2026-10-29"
+    locator: "lines 1-221"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full file (lines 1-221)"
+    supported_statement: "Case thực tế tuần 23/10-29/10: 1 PO + đội AI 4 vai xử lý 34 thread Figma trong ngày 29/10 (từ 3 tới 114 phút), PO chỉ gõ 29 tin nhắn ngắn cả tuần, điều phối hỏi 42 câu trắc nghiệm, giao subagent 24 lần và chặn 2 gate báo PASS giả."
+    applicability_and_limits: "Số liệu thu từ dự án thực tế cụ thể có sẵn design system; không mặc định giữ nguyên tốc độ nếu dự án chưa có chuẩn giao diện."
+    review_status: "verified_local_read"
+  - id: "SRC8"
+    knowledge_source_id: "agent-teacher-pedagogy"
+    domain_or_pedagogy: "pedagogy"
+    url_or_local_path: "Agent Teacher/70-capabilities/design/instructional-system-design-protocol.md"
+    edition_or_revision: "v2.0.0 (kèm course-design-acceptance.md)"
+    locator: "protocol lines 1-137; acceptance lines 1-103"
+    accessed_at: "2026-12-14"
+    scope_actually_read: "full files read"
+    supported_statement: "Quy trình thiết kế ngược (Outcomes -> Assessment -> Practice), tách đáp án khỏi học viên, chuẩn đoán đầu giờ và đánh giá tính chuyển giao."
+    applicability_and_limits: "Bản hướng dẫn nội bộ có evidence_grade: U, không tự chứng minh hiệu quả học tập nếu chưa chạy lớp thử nghiệm."
+    review_status: "unreviewed"
+
+outcomes:
+  - id: "O1"
+    standard_ids: ["OPC-WHY"]
+    performance: "Chẩn đoán ít nhất 2 điểm gãy cấu trúc trong một quy trình dùng AI tự phát và chỉ rõ chi phí ẩn hoặc rủi ro thực tế đi kèm"
+    conditions: "Đọc một nhật ký làm việc với AI gồm 5 bước thực tế; không dùng công cụ bên ngoài"
+    success_criteria:
+      - "Gọi đúng tên ít nhất 2 trong 4 điểm gãy: nút thắt Founder, tự chấm tự qua, trượt ngữ cảnh, lặp lỗi mù."
+      - "Nêu đúng hệ quả vận hành hoặc rủi ro cụ thể tương ứng với từng điểm gãy được chỉ ra."
+    prerequisite_skill_ids: ["PRE1"]
+    content_source_ids: ["SRC1", "SRC4", "SRC7"]
+    assessment_ids: ["A1"]
+    practice_ids: ["P1"]
+  - id: "O2"
+    standard_ids: ["OPC-MINDSET"]
+    performance: "Phân loại các quyết định vận hành vào đúng mức tự chủ (tự chạy nội bộ / bắt buộc tham vấn từ 2 vai / bắt buộc xin duyệt nguyên văn), tách đúng ranh giới Maker khác Checker và xếp đúng tầng nguyên tắc"
+    conditions: "Bộ 8 tình huống thực tế có bẫy mơ hồ, thực hiện cá nhân trong 10 phút"
+    success_criteria:
+      - "Đạt ít nhất 6/8 tình huống đúng hoàn toàn về mức tự chủ hoặc vai xử lý."
+      - "Giải thích đúng lý do dựa trên tính đảo ngược được (reversibility) hoặc nguyên tắc tầng dưới không được nới lỏng tầng trên."
+    prerequisite_skill_ids: ["PRE1", "PRE2"]
+    content_source_ids: ["SRC1", "SRC2", "SRC4"]
+    assessment_ids: ["A2"]
+    practice_ids: ["P2"]
+  - id: "O3"
+    standard_ids: ["OPC-PRACTICE"]
+    performance: "Thiết kế đủ 3 lớp phòng thủ cho một sự cố AI thất bại (luật ở đúng tầng, cổng chặn trước khi chạy hoặc kiểm trạng thái trước khi thử lại, và bằng chứng bắt buộc sau khi sửa)"
+    conditions: "Nhận một mô tả sự cố dựa trên tình huống thực tế của OPC (ví dụ: gửi nhầm bản nháp hoặc chạy trùng hai lần sau timeout); làm nhóm nhỏ hoặc cá nhân trong 10 phút (2p mẫu + 8p làm)"
+    success_criteria:
+      - "Chỉ đúng tầng cần đặt luật (Company / Project / Role / Task) mà không tạo ngoại lệ nới lỏng tầng trên."
+      - "Thiết kế được một bước kiểm tra tất định trước khi thực thi (hoặc đọc trạng thái thật trước khi chạy lại)."
+      - "Nêu rõ bằng chứng đầu ra cần thu sau lần sửa cuối (không dùng lời hứa của AI làm bằng chứng)."
+    prerequisite_skill_ids: ["PRE2", "O1", "O2"]
+    content_source_ids: ["SRC2", "SRC4", "SRC6", "SRC7"]
+    assessment_ids: ["A3"]
+    practice_ids: ["P3"]
+  - id: "O4"
+    standard_ids: ["OPC-STARTER"]
+    performance: "Soạn và chấm chéo một bộ Minimum Viable OPC Pack độc lập công cụ cho chính dự án hoặc công việc của bản thân"
+    conditions: "Dùng mẫu khung chuẩn trong workbook hoặc starter-kit/ trong 25 phút (4p hướng dẫn + 21p tự làm) + 10 phút chấm chéo theo cặp"
+    success_criteria:
+      - "Đủ 4 cấu phần: Thẻ Identity & Điều cấm, Hợp đồng 3 vai (Founder - Maker - Checker), Ma trận rủi ro & cổng duyệt, và 1 quy tắc khép vòng học hỏi từ lỗi."
+      - "Đạt từ 8/10 điểm trở lên trên rubric 5 tiêu chí (thang 0-2), không có tiêu chí nào bị 0 điểm."
+      - "Trả lời được câu hỏi chuyển giao khi phải đổi công cụ AI hoặc co gọn xuống 1 dự án mới."
+    prerequisite_skill_ids: ["O1", "O2", "O3"]
+    content_source_ids: ["SRC1", "SRC2", "SRC3", "SRC5"]
+    assessment_ids: ["A4"]
+    practice_ids: ["P4"]
+
+prerequisite_skills:
+  - id: "PRE1"
+    description: "Phân biệt được giữa tương tác hỏi-đáp đơn lẻ với AI và một quy trình nhiều bước có đầu ra chạm khách hàng hoặc hệ thống thật."
+    prerequisite_ids: []
+    diagnostic_evidence: "M0-D1..D4 (thu đầu buổi)"
+  - id: "PRE2"
+    description: "Nhận diện được sự khác nhau giữa việc thay đổi có thể hoàn tác trong máy cá nhân và hành động phát tán ra ngoài không thể rút lại."
+    prerequisite_ids: ["PRE1"]
+    diagnostic_evidence: "M0-D2, M0-D4"
+
+units:
+  - id: "M0"
+    title: "Khởi động & Chẩn đoán đầu giờ: Tại sao nhắc AI hoài vẫn lặp lỗi?"
+    outcome_ids: []
+    prerequisite_unit_ids: []
+    contact_minutes: 15
+    independent_minutes: 0
+    activity_minutes: [3, 7, 5]
+    worked_example:
+      task: "Giảng viên chiếu 2 tình huống đối lập: cùng 1 người, một bên gõ 40 lần sửa vặt trên khung chat, một bên điều phối 34 thread Figma trong một ngày."
+      verified_answer_or_exemplar: "Đặt khung kỳ vọng của buổi học: khác biệt không nằm ở model mạnh hơn, mà ở hệ điều hành đứng sau model."
+      decision_rationale: "Kéo học viên ra khỏi tâm lý đi xin prompt hay, hướng thẳng vào tư duy thiết kế hệ thống ngay từ phút thứ 3."
+    non_example: "Mở đầu bằng 20 slide giới thiệu lịch sử AI hoặc khoe công cụ mới gây nhiễu trọng tâm vận hành."
+    practice:
+      - id: "M0-DIAG"
+        task: "Học viên tự làm 4 câu chẩn đoán nhanh (M0-D1..D4) trong learner-workbook.md để tự soi điểm mù trước khi học."
+        support_and_fading: "Làm độc lập không gợi ý; giảng viên gom kết quả giơ tay theo từng câu để đo mặt bằng lớp."
+        feedback: "Chốt nhanh tỷ lệ chọn nhầm ở mỗi câu và hẹn dùng U1-U2 để giải mã từng bẫy."
+    diagnostic_checkpoint:
+      task: "Đếm số người trong lớp vẫn cho rằng AI tự kiểm tra lại bài của chính nó là đủ."
+      key_or_observable_criteria: "Ghi nhận tỉ lệ lớp trước khi dạy U2 để điều chỉnh độ sâu phần Maker != Checker."
+      alternative_error_explanations:
+        - "Nhầm lẫn giữa model tự phản biện trong cùng một phiên chat với một Checker độc lập."
+      followup_probe: "Nếu người viết code và người ký duyệt release cùng một đầu óc, điều gì xảy ra khi cả hai chia sẻ chung một điểm mù?"
+      insufficient_evidence_action: "Hỏi trực tiếp 2 học viên chia sẻ một lần AI trả lời rất tự tin nhưng sai hoàn toàn ở khâu kiểm chứng cuối."
+    independent_attempt: "Tự chấm lại thói quen dùng AI của bản thân theo 4 câu M0-D1..D4."
+    transfer_task: "Ghi 1 câu về việc lặp lại gây tốn thời gian nhất tuần qua của chính mình vào góc đầu trang workbook."
+    retention_revisit:
+      proposed_interval: "Cuối buổi (phút 177)"
+      rationale: "Đối chiếu câu trả lời đầu giờ với bản thiết kế OPC cuối buổi để thấy rõ bước chuyển nhận thức."
+      task_and_success_criteria: "Tự khoanh lại ít nhất 1 thói quen cũ sẽ ngừng làm từ ngày mai."
+    language_and_access_adaptations:
+      - "Đọc to đề 4 câu chẩn đoán lên màn hình để người nhìn slide từ xa hoặc không dùng laptop vẫn theo kịp."
+
+  - id: "U1"
+    title: "Tại sao cần OPC? Bốn điểm gãy của AI tự phát và chi phí ẩn"
+    outcome_ids: ["O1"]
+    prerequisite_unit_ids: ["M0"]
+    contact_minutes: 30
+    independent_minutes: 0
+    activity_minutes: [10, 8, 8, 4]
+    worked_example:
+      task: "Phân tích ca thực tế: dùng chung một cửa sổ chat vừa viết nội dung, vừa tự chấm hay, vừa xuất bản thẳng ra ngoài."
+      verified_answer_or_exemplar: "Chỉ ra đủ 4 điểm gãy: (1) Founder thành nút thắt cổ chai khi phải gõ tay từng lệnh vặt; (2) Maker tự chấm Checker dẫn tới ảo giác đạt chuẩn; (3) Trượt ngữ cảnh khi chat dài hoặc đổi phiên; (4) Lặp lỗi mù vì sửa triệu chứng trong chat thay vì khóa bằng kiểm tra tự động."
+      decision_rationale: "Giúp học viên nhìn thấy giá phải trả không phải ở tiền thuê gói AI, mà ở thời gian dọn rác, trượt chất lượng và mất quyền kiểm soát rủi ro."
+    non_example: "Cách xử lý kiểu vá víu: viết thêm một câu 'hãy kiểm tra kỹ trước khi trả lời' vào cuối prompt rồi hy vọng không lặp lỗi."
+    practice:
+      - id: "P1"
+        task: "Đọc nhật ký 5 bước của một solo founder ra mắt sản phẩm bằng chat AI rời rạc và khoanh vùng ít nhất 2 điểm gãy kèm chi phí ẩn."
+        support_and_fading: "Giảng viên làm mẫu 1 điểm gãy trước cả lớp, sau đó học viên tự làm điểm gãy thứ 2 và thứ 3 theo cặp."
+        feedback: "Chữa nhanh bằng bảng đối chiếu 4 điểm gãy và chỉ rõ điểm gãy nào tốn chi phí sửa sai đắt nhất."
+    diagnostic_checkpoint:
+      task: "A1: Kiểm tra chẩn đoán ngay tại bàn trên bài tập P1."
+      key_or_observable_criteria: "Mỗi học viên chỉ đúng >= 2 điểm gãy cấu trúc và gọi tên được hệ quả thực tế tương ứng."
+      alternative_error_explanations:
+        - "Đổ lỗi cho 'model còn ngu' thay vì nhận ra thiếu ranh giới vai trò và trạng thái lưu trên file."
+      followup_probe: "Nếu đổi sang model đắt gấp 5 lần nhưng vẫn giữ nguyên quy trình chat không file, không gate, lỗi nào vẫn xảy ra?"
+      insufficient_evidence_action: "Chiếu lại ca thật của design:os OPC về vụ lộ thẻ thô ra Facebook ngày 30/10/2026 để minh họa lỗi thuộc về quy trình xuất."
+    independent_attempt: "Tự viết lại 1 sự cố gần đây của bản thân theo đúng tên 1 trong 4 điểm gãy."
+    transfer_task: "Dự đoán 1 lỗi có thể phát sinh nếu đội bạn dùng chung 1 bot không có tách vai và không giữ nhật ký trạng thái."
+    retention_revisit:
+      proposed_interval: "Sau 7 ngày"
+      rationale: "Nhắc người học kiểm tra lại quy trình thực tế xem lỗi lặp nhiều nhất có rơi đúng vào điểm gãy đã dự đoán hay không."
+      task_and_success_criteria: "Ghi tên 1 điểm gãy lặp lại nhiều nhất trong tuần vào tệp nhật ký lỗi."
+    language_and_access_adaptations:
+      - "Thay thuật ngữ 'context drift' bằng hình ảnh dễ hiểu: đổi ca làm mà không có sổ bàn giao."
+
+  - id: "U2"
+    title: "Lối tư duy OPC: Sáu trụ cột của System Architect"
+    outcome_ids: ["O2"]
+    prerequisite_unit_ids: ["U1"]
+    contact_minutes: 40
+    independent_minutes: 0
+    activity_minutes: [18, 8, 10, 4]
+    worked_example:
+      task: "Áp dụng 6 trụ cột vào 1 quyết định mẫu: 'AI vừa sửa xong nút giao diện, nên tự đăng bản cập nhật và gộp nhánh code luôn không?'"
+      verified_answer_or_exemplar: "Tách 2 phần: (1) Sửa code và chạy test trên nhánh làm việc riêng được tự chạy vì đảo ngược được; (2) Gộp nhánh chính (merge) và đăng thông báo ra ngoài bắt buộc phải qua Checker độc lập chụp ảnh kiểm chứng và chờ duyệt nguyên văn từ Founder."
+      decision_rationale: "Minh họa rõ trụ cột 1 (System Architect thay vì Operator), trụ cột 3 (Maker != Checker), và trụ cột 4 (Tự chủ theo mức độ rủi ro)."
+    non_example: "Tư duy 'tự động hóa 100% không cần người duyệt' hoặc ngược lại 'cái gì cũng dừng lại hỏi con người' khiến hệ thống nghẽn cứng."
+    practice:
+      - id: "P2"
+        task: "Phân loại 8 tình huống điều phối (A2) vào 4 nhãn (A/B/C/D): tự chạy nội bộ, tham vấn >= 2 vai, chờ duyệt nguyên văn, hoặc vi phạm quy tắc cấu trúc OPC."
+        support_and_fading: "Giảng viên làm rõ cách tra bảng 3 mức tự chủ trong workbook; học viên giải 8 câu trong 10 phút (bản 90p ưu tiên câu 1, 2, 3, 5, 6 trong 5 phút)."
+        feedback: "Công bố đáp án từng câu kèm bẫy hay gặp (ví dụ: duyệt cho PR #5 không dùng cho PR #7; tầng Task không được nới lỏng tầng Company)."
+    diagnostic_checkpoint:
+      task: "A2: Chấm chéo nhanh bộ 8 tình huống phân loại."
+      key_or_observable_criteria: "Đạt >= 6/8 câu đúng và viết được lý do hợp lệ cho 2 tình huống bẫy."
+      alternative_error_explanations:
+        - "Cho rằng 'viết đặc tả' hay 'chạy test' cũng phải xin phép chủ dự án mới an toàn, dẫn tới quá tải đầu vào."
+        - "Nhầm lẫn giữa 'duyệt chung chung cả đợt' với 'duyệt định danh đúng đối tượng'."
+      followup_probe: "Vì sao một câu trả lời 'ok làm đi' trên một yêu cầu mới lại không đủ quyền để gộp một bản vá khác tên?"
+      insufficient_evidence_action: "Mở lại luật P12 (System Architect) và Approval Rule C trong COORDINATION.md để đọc từng dòng nguyên tắc."
+    independent_attempt: "Tự phân loại 3 việc lặp hằng ngày của bản thân vào 3 cột: Tự chạy / Hỏi >= 2 vai / Chờ duyệt nguyên văn."
+    transfer_task: "Giải thích cách tháp 4 tầng xử lý khi một quy tắc riêng ở dự án X muốn bỏ bước kiểm tra bằng chứng hình ảnh của cấp Công ty."
+    retention_revisit:
+      proposed_interval: "Sau 7 ngày"
+      rationale: "Kiểm tra lại xem có việc vặt nào đang tự làm tay hoặc đang hỏi duyệt sai chỗ gây nghẽn hay không."
+      task_and_success_criteria: "Chuyển được ít nhất 1 đầu việc lặp sang chế độ tự chạy có điều kiện kiểm tra."
+    language_and_access_adaptations:
+      - "Có thể đọc to tình huống cho cặp đôi thảo luận miệng trước khi khoanh đáp án trong workbook."
+
+  - id: "B1"
+    title: "Nghỉ giải lao giữa buổi"
+    outcome_ids: []
+    prerequisite_unit_ids: ["U2"]
+    contact_minutes: 15
+    independent_minutes: 0
+    activity_minutes: [15]
+    worked_example:
+      task: "not_applicable (thời gian nghỉ giải lao chuyển chặng giữa phần tư duy và phần ứng dụng thực tế)"
+      verified_answer_or_exemplar: "not_applicable (giải lao 15 phút đúng lịch để giữ độ tỉnh táo trước khi vào Case Clinic và Lab)"
+      decision_rationale: "Đưa giờ nghỉ vào tổng 180 phút để kế hoạch thời gian không bị thiếu hụt thực tế."
+    non_example: "Nhồi nội dung U3 lấn sang giờ nghỉ làm giảm hiệu quả phần thực hành Lab U4."
+    practice:
+      - id: "B1-BREAK"
+        task: "not_applicable (học viên rời màn hình, nghỉ ngơi và tự do trao đổi không chính thức)"
+        support_and_fading: "not_applicable"
+        feedback: "not_applicable"
+    diagnostic_checkpoint:
+      task: "not_applicable (điểm danh lại đủ học viên trước khi mở U3)"
+      key_or_observable_criteria: "Lớp quay lại đúng giờ ở phút thứ 100."
+      alternative_error_explanations: []
+      followup_probe: "not_applicable"
+      insufficient_evidence_action: "Chờ tối đa 2 phút hoặc tóm tắt lại 30 giây trọng tâm U2 cho người vào muộn."
+    independent_attempt: "not_applicable"
+    transfer_task: "not_applicable"
+    retention_revisit:
+      proposed_interval: "not_applicable"
+      rationale: "not_applicable"
+      task_and_success_criteria: "not_applicable"
+    language_and_access_adaptations:
+      - "Giảng viên bật sẵn đồng hồ đếm ngược 15 phút trên màn hình để mọi học viên nhìn thấy thời gian quay lại."
+
+  - id: "U3"
+    title: "Ứng dụng & Mổ xẻ Case thật: Giải phẫu OPC và 3 lớp phòng thủ"
+    outcome_ids: ["O3"]
+    prerequisite_unit_ids: ["U2"]
+    contact_minutes: 35
+    independent_minutes: 0
+    activity_minutes: [12, 13, 10]
+    worked_example:
+      task: "Mổ xẻ 4 ca thật từ design:os OPC: (1) Vòng PO + AI design agent 34 thread Figma và 2 gate PASS giả; (2) Lộ thẻ thô ra Facebook; (3) Thử lại mù tạo 2 bình luận trùng trên Threads; (4) Tầng phán đoán rẻ System One đạt 44/44 ở ngưỡng 0.7 nhưng cấm đụng hành động ra ngoài."
+      verified_answer_or_exemplar: "Mỗi sự cố đều chứng minh một quy luật: chỉ viết lời dặn cho AI là vô ích nếu thiếu lớp kiểm tra tất định trước khi xuất và bằng chứng thật sau lần sửa cuối."
+      decision_rationale: "Dùng số liệu và sự cố thật có ngày tháng cụ thể từ SRC4, SRC6, SRC7 để học viên thấy OPC vận hành ngoài đời thật chứ không phải lý thuyết suông."
+    non_example: "Kể câu chuyện thành công tô hồng kiểu 'AI tự chạy 100% giúp tôi rảnh tay hoàn toàn' mà giấu nhẹm các lần vấp ngã và luật vá lỗi."
+    practice:
+      - id: "P3"
+        task: "Case Clinic (A3): Chọn 1 trong 2 sự cố mô phỏng từ lỗi thật (đăng nhầm bản nháp hoặc chạy trùng 2 lần sau timeout) và thiết kế đủ 3 lớp chặn: Luật đúng tầng + Kiểm tra trước khi chạy/Idempotency + Bằng chứng đầu ra."
+        support_and_fading: "Giảng viên hướng dẫn mẫu cấu trúc 3 lớp trên ca lỗi lộ mã HTML/Markdown ngày 30/10, sau đó các nhóm nhỏ tự điền vào phiếu P3."
+        feedback: "Chấm nhanh đại diện 2 nhóm, kiểm tra xem họ có mắc bẫy dựa vào lời hứa 'AI báo đã xong' thay vì kiểm tra hiện trạng trang thật hay không."
+    diagnostic_checkpoint:
+      task: "A3: Kiểm tra đủ 3 lớp phòng thủ trên phiếu Case Clinic."
+      key_or_observable_criteria: "Không thiếu lớp nào; phân biệt được kiểm tra trước lúc bấm nút với bằng chứng chụp sau lúc chạy."
+      alternative_error_explanations:
+        - "Viết bước kiểm tra kiểu 'nhắc AI cẩn thận hơn' thay vì nêu một điều kiện đúng/sai kiểm được rõ ràng."
+      followup_probe: "Nếu script báo lỗi timeout giữa chừng, bạn làm gì trước khi bấm chạy lại?"
+      insufficient_evidence_action: "Nhắc lại quy tắc idempotency: phải nhìn trang thật hoặc nhật ký chạy trước khi gửi lại lần 2, nếu không xác định được thì dừng báo cáo."
+    independent_attempt: "Chọn 1 quy trình dễ sai nhất ở công ty/dự án của bạn và đặt 1 cổng kiểm tra bắt buộc cho nó."
+    transfer_task: "Lộ trình 3 chặng áp dụng OPC từ nhỏ tới lớn (Ngày 1-7: Tách 3 file nền; Ngày 8-30: Thêm Checker + Visual Proof; Sau 30 ngày: Routine định kỳ + lớp lọc rẻ) — chọn chặng phù hợp nhất với trạng thái hiện tại."
+    retention_revisit:
+      proposed_interval: "Sau 7 ngày"
+      rationale: "Theo dõi xem 1 cổng kiểm tra tự đặt ra sau workshop đã thực sự chặn được ít nhất một lỗi lặt vặt nào chưa."
+      task_and_success_criteria: "Lưu ít nhất 1 ảnh hoặc dòng ghi nhận lần đầu cổng kiểm tra phát hiện sai sót."
+    language_and_access_adaptations:
+      - "Giải thích các tệp demo thật bằng sơ đồ luồng trực quan trước khi mở cấu trúc thư mục code để học viên không chuyên kỹ thuật vẫn nắm bản chất."
+
+  - id: "U4"
+    title: "Lab Thực hành: Dựng Minimum Viable OPC Pack & Chấm chéo"
+    outcome_ids: ["O4"]
+    prerequisite_unit_ids: ["U3"]
+    contact_minutes: 45
+    independent_minutes: 15
+    activity_minutes: [25, 10, 7, 3]
+    worked_example:
+      task: "Chiếu một bộ Minimum Viable OPC Pack hoàn chỉnh mẫu dành cho một nhà thiết kế sản phẩm độc lập (đủ 4 phần gọn trong 1 trang)."
+      verified_answer_or_exemplar: "Bộ mẫu có: Identity cụ thể (nêu rõ 3 điều không bao giờ viết), Hợp đồng 3 vai tách rõ Maker không chấm bài mình, Ma trận 3 cột rủi ro với danh sách việc cấm tự xuất bản, và 1 vòng Learning Log ghi lại lỗi gần nhất."
+      decision_rationale: "Cho học viên nhìn thấy hình thù sản phẩm cuối vừa sức trong 25 phút thay vì cố nhồi đủ 20 bot như hệ thống lớn."
+    non_example: "Sao chép nguyên xi 20 hồ sơ bot và 106 routine của design:os về dán vào dự án mới khi chính mình còn chưa có quy trình chuẩn cho 1 sản phẩm."
+    practice:
+      - id: "P4"
+        task: "Mỗi học viên giữ 2 file nền (PHILOSOPHY.md, PRINCIPLES.md) và tự sửa 3 file (IDENTITY.md, ROLES.md, COORDINATION.md) hoặc điền khung tương ứng trên workbook giấy (21 phút viết + 4 phút hướng dẫn mẫu)."
+        support_and_fading: "Giảng viên và trợ giảng đi quanh lớp xử lý câu hỏi thực tế theo quy tắc: hỏi gợi ý nguyên tắc, không viết hộ phần Identity."
+        feedback: "10 phút ghép cặp chấm chéo theo rubric 5 tiêu chí (thang 0-2): Maker không được tự chấm bài mình, phải nhận điểm từ bạn cùng cặp kèm lý do chưa đạt 2/2."
+    diagnostic_checkpoint:
+      task: "A4: Chấm điểm chéo tại lớp + 7 phút giảng viên bốc ngẫu nhiên 2 cặp lên sửa trực tiếp."
+      key_or_observable_criteria: "Tổng điểm >= 8/10 trên rubric 5 tiêu chí, không tiêu chí nào nhận điểm 0, và bản Identity không chứa khẩu hiệu sáo rỗng."
+      alternative_error_explanations:
+        - "Viết phần Identity quá chung chung kiểu 'chuyên nghiệp, chất lượng cao, thân thiện' khiến AI đọc xong vẫn viết ra nội dung rập khuôn."
+      followup_probe: "Nếu giao thẻ Identity này cho một AI hoàn toàn mới chưa từng làm việc với bạn, nó có phân biệt được thứ bạn ghét ngay ở bản nháp đầu tiên không?"
+      insufficient_evidence_action: "Yêu cầu học viên thay mọi tính từ chung chung bằng 2 ví dụ mẫu thật và 3 từ/cấu trúc cấm dùng."
+    independent_attempt: "Hoàn thiện bộ starter-kit/ cho 1 dự án thật trong 15 phút về nhà để chạy thử vào sáng hôm sau."
+    transfer_task: "Thử chuyển bộ file vừa viết từ máy tính sang một công cụ AI khác (từ Claude sang Cursor hoặc Grok) và chỉ ra phần nào giữ nguyên, phần nào cần đổi."
+    retention_revisit:
+      proposed_interval: "Sau 7 ngày (15 phút tự rà soát)"
+      rationale: "Củng cố vòng lặp học hỏi P13 và kiểm tra độ bám thực tế của bộ tài liệu khởi động."
+      task_and_success_criteria: "Chốt 1 vòng retro ngắn 15 phút sau 1 tuần: ghi lại 1 lỗi mới vừa biến thành quy tắc kiểm tra trong COORDINATION.md của riêng mình."
+    language_and_access_adaptations:
+      - "Học viên không mang máy tính dùng bản giấy in sẵn; cặp đôi chấm chéo có thể trao đổi bằng lời và ghi nhận xét ngắn gọn vào khung điểm."
+
+assessments:
+  - id: "A1"
+    outcome_ids: ["O1"]
+    task: "Đọc tình huống 5 bước của một solo founder dùng 1 khung chat AI để ra mắt landing page và gửi email khách hàng. Chỉ ra ít nhất 2 điểm gãy cấu trúc và nêu hệ quả ẩn tương ứng."
+    key_or_performance_exemplar: "Đáp án chuẩn chỉ ra các điểm gãy có căn cứ trong nhật ký: (1) Maker tự chấm Checker (tin AI nói đã sửa đẹp mà không mở màn hình kiểm); (2) Trượt ngữ cảnh khi chat dài làm mất quy tắc thương hiệu; (3) Thiếu cổng duyệt trước khi gửi email hàng loạt; (4) Sửa tay lặp lại nhiều lần không lưu thành quy tắc."
+    rubric_criteria:
+      - "Chỉ đúng >= 2 điểm gãy cấu trúc khớp dữ kiện đề bài."
+      - "Gọi đúng chi phí ẩn hoặc rủi ro thực tế đi kèm từng điểm gãy."
+    allowed_access_support:
+      - "Được đọc câu hỏi thành tiếng và trao đổi theo cặp trước khi ghi kết quả."
+    allowed_ai_assistance: "AL0 (Không dùng AI trong 8 phút chẩn đoán này để tự rèn năng lực nhìn ra điểm gãy hệ thống)."
+    feedback_and_retry: "Đối chiếu đáp án qua phần chữa chung của giảng viên ở cuối U1; học viên chưa đạt được gợi ý lại câu hỏi gốc để sửa ngay trước khi sang U2."
+  - id: "A2"
+    outcome_ids: ["O2"]
+    task: "Phân loại 8 tình huống điều phối OPC vào đúng mức tự chủ, đúng ranh giới Maker != Checker và đúng quy tắc tầng nguyên tắc."
+    key_or_performance_exemplar: "Đạt >= 6/8 câu (hoặc >= 4/5 câu ở bản 90p) kèm lời giải thích đúng về tính đảo ngược, định danh đối tượng được duyệt và nguyên tắc tầng dưới không nới lỏng tầng trên."
+    rubric_criteria:
+      - "Ít nhất 6/8 câu (hoặc >= 4/5 câu ở bản 90p) chọn đúng nhãn mức tự chủ hoặc vai xử lý."
+      - "Giải thích đúng bản chất cho ít nhất 2 câu bẫy (ví dụ: không gộp PR #7 bằng lệnh duyệt của PR #5/#6; viết spec nội bộ không cần chờ duyệt nếu chưa hợp nhất hay phát tán)."
+    allowed_access_support:
+      - "Cho phép sử dụng bảng tra 3 mức tự chủ trong trang tóm tắt học viên."
+    allowed_ai_assistance: "AL0 (Tự phân tích quyết định để chứng minh năng lực làm System Architect)."
+    feedback_and_retry: "Chữa chi tiết từng câu trong facilitator-guide.md ngay tại lớp; phân biệt rõ các trường hợp nhầm giữa tự chủ nội bộ và hành động ra ngoài."
+  - id: "A3"
+    outcome_ids: ["O3"]
+    task: "Từ một sự cố AI thực tế (lộ ký tự cấu hình khi xuất bài hoặc gửi trùng bình luận sau lỗi timeout), thiết kế hệ thống chặn lỗi 3 lớp: (1) Luật ở đúng tầng, (2) Cổng kiểm tra trước khi chạy hoặc kiểm trạng thái trước khi thử lại, (3) Bằng chứng bắt buộc sau lần sửa cuối."
+    key_or_performance_exemplar: "Bài đạt yêu cầu nêu rõ: (1) Luật được đặt tại cấp Company/Project; (2) Kiểm tra tự động file xuất cuối hoặc đọc trang thật sau >= 60 giây trước khi thử lại; (3) Ảnh chụp màn hình hoặc log kiểm tra độc lập do Checker thu sau lần sửa cuối."
+    rubric_criteria:
+      - "Đủ cả 3 lớp phòng thủ, không nhảy cóc."
+      - "Lớp kiểm tra trước khi chạy phải là điều kiện kiểm chứng được (không dùng câu lệnh chung chung)."
+      - "Tách được người làm và người kiểm tra bằng chứng."
+    allowed_access_support:
+      - "Làm theo cặp hoặc nhóm nhỏ 2-3 người, trình bày bằng sơ đồ hoặc gạch đầu dòng."
+    allowed_ai_assistance: "AL1 (Có thể nhờ AI rà lại câu chữ của quy tắc, nhưng phần thiết kế 3 lớp và kiểm tra bẫy tự chủ do người học tự quyết)."
+    feedback_and_retry: "Giảng viên kiểm tra trực tiếp 2 bài mẫu đại diện trước lớp, nêu lỗi thiếu bằng chứng sau sửa và cho 2 phút chỉnh sửa tại chỗ."
+  - id: "A4"
+    outcome_ids: ["O4"]
+    task: "Hoàn thành bộ Minimum Viable OPC Pack (4 phần) cho dự án cá nhân hoặc công việc hiện tại, chấm chéo theo cặp bằng rubric 5 tiêu chí (thang 0-2) và trả lời 1 câu hỏi chuyển giao."
+    key_or_performance_exemplar: "Đạt >= 8/10 điểm từ người chấm chéo, không có tiêu chí nào 0 điểm: (1) Identity có giọng + điều cấm cụ thể; (2) Tách bạch Maker != Checker; (3) Khóa rõ danh sách việc cấm tự chạy ra ngoài; (4) Có 1 quy tắc đo bằng chứng thật; (5) Có vòng học hỏi sau lỗi."
+    rubric_criteria:
+      - "Tiêu chí 1 (0-2): Bản sắc & điều cấm cụ thể, có mẫu thật."
+      - "Tiêu chí 2 (0-2): Phân vai Founder - Maker - Checker không chồng lấn khâu chấm điểm."
+      - "Tiêu chí 3 (0-2): Ranh giới tự chủ rõ, không tự chạy hành động không đảo ngược được."
+      - "Tiêu chí 4 (0-2): Có tiêu chuẩn bằng chứng thật thay vì tin lời AI."
+      - "Tiêu chí 5 (0-2): Có cơ chế ghi nhận lỗi để nâng cấp quy tắc."
+    allowed_access_support:
+      - "Có thể viết bằng bản mẫu Markdown trong starter-kit/ hoặc viết tay trên phiếu A4."
+    allowed_ai_assistance: "AL2 (Được dùng AI gợi ý cấu trúc câu hỏi hoặc chuyển giọng trong phần nháp, nhưng các lựa chọn điều cấm, ranh giới rủi ro và điểm chấm chéo do con người xác nhận)."
+    feedback_and_retry: "Nếu tiêu chí nào bị chấm 0 hoặc tổng < 8/10, học viên nhận góp ý 1 dòng từ bạn cùng cặp và sửa ngay trong 15 phút về nhà trước ngày thử nghiệm thứ nhất."
+
+alignment_review:
+  uncovered_outcomes: []
+  unpracticed_assessed_skills: []
+  orphan_assessments: []
+  content_accuracy_issues: []
+  time_or_resource_conflicts: []
+  review_performed: true
+
+review:
+  subject_expert:
+    status: "pending_user_review"
+    reviewer: "Jang Trịnh (chủ hệ thống design:os OPC)"
+    findings:
+      - "Mọi số liệu và sự cố trích từ gói xuất ngày 11/12/2026 và bài viết ngày 29/10/2026 sẽ được giảng viên rà lại lần cuối trước khi lên lớp."
+  pedagogy_and_access:
+    status: "passed_round_2"
+    reviewer: "Pedagogy & OPC Auditor (subagent độc lập chỉ đọc, mô hình pro)"
+    findings:
+      - "Vòng 1 (REVISE_REQUIRED): 3 pass, 5 revise; Authenticity Gate 8/10. Phát hiện lệch nhãn P2, thiếu file design-review.md, tổng slide 185m != 180m, thiếu bảng tra A2 và mốc 0/1/2 trong workbook."
+      - "Vòng 2 (PASS): 8/8 tiêu chí course-design-acceptance đạt pass; Authenticity Gate 9/10 (>= 9 bar). Khớp chuẩn 180m & 90m từng phút, tách sạch đáp án khỏi learner-workbook.md, đồng bộ P2 (A/B/C/D) và 2+3 file starter-kit/."
+  learner_pilot:
+    status: "not_run"
+    record_locator: "none_yet"
+  learning_effectiveness:
+    status: "not_assessed"

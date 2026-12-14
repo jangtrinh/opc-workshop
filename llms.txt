@@ -1,0 +1,20 @@
+# OPC Workshop — Vận Hành One-Person Company
+
+> Tài liệu và ứng dụng web tương tác cho bài workshop của Jang Trịnh: chuyển từ thói quen chat AI rời rạc sang vận hành One-Person Company (`OPC`) có hệ điều hành, tách vai `Maker != Checker`, cổng duyệt rủi ro và vòng học hỏi từ lỗi thật.
+
+- Live Workshop Web App: https://jangtrinh.github.io/opc-workshop/
+- Repository: https://github.com/jangtrinh/opc-workshop
+- License: PolyForm Shield License 1.0.0 (FREE, source-available; xem file `LICENSE`)
+
+## Ba trụ cột của workshop
+1. Tại sao cần OPC (`U1`, 30 phút): 4 điểm gãy cấu trúc (nút thắt Founder, tự chấm tự qua, trượt ngữ cảnh, lặp lỗi mù) kèm chi phí thật (`75%` mức dùng bot tuần, lộ ký tự thô lên Facebook `30/10/2026`, nhầm nguồn xuất bản `02/11/2026`).
+2. Lối tư duy OPC (`U2`, 40 phút): 6 trụ cột của `System Architect`, tháp nguyên tắc 4 tầng (`Company > Project > Role > Task`), Taste Gate so kè `3–5` chuẩn tham chiếu, ranh giới `Maker != Checker`, tự chủ 3 mức theo rủi ro, và vòng học hỏi `§6b`.
+3. Ứng dụng, Case thật & Thực hành (`U3` 35 phút + `U4` 45 phút): giải phẫu gói `design:os OPC` (`451` file, `20` hồ sơ, `71` user skill, `106` routine với `47` đang bật), 4 case thực tế (vòng `34` thread Figma tuần `23/10–29/10/2026`, kiểm tra tệp xuất cuối, quy tắc `Idempotency` sau timeout `>= 60` giây, tầng lọc rẻ `System One` đạt `44/44` ở ngưỡng `0.7`), lộ trình 3 chặng và Lab dựng bộ `starter-kit/`.
+
+## Tài liệu gốc
+- `/materials/README.md`: tổng quan bộ giáo trình và 3 giả định có thể điều chỉnh (`180` phút chuẩn hoặc `90` phút rút gọn).
+- `/materials/slides-and-script.md`: 24 slide kèm sơ đồ và lời giảng.
+- `/materials/facilitator-guide.md`: hướng dẫn dành riêng cho giảng viên và bộ đáp án.
+- `/materials/learner-workbook.md`: phiếu thực hành sạch cho học viên.
+- `/materials/starter-kit/`: 2 file nền (`PHILOSOPHY.md`, `PRINCIPLES.md`), 3 file tự sửa (`IDENTITY.md`, `ROLES.md`, `COORDINATION.md`) và `HOW-TO-RUN.md`.
+- `/materials/course-blueprint.yaml` & `/materials/design-review.md`: khung thiết kế ngược và kết quả kiểm định thiết kế Vòng 2 (`PASS`, `8/8` tiêu chí, `Authenticity Gate 9/10`; lớp thí điểm chưa chạy `learner_pilot: not_run`).
