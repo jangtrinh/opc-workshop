@@ -55,7 +55,11 @@ function renderCases() {
   const metricsHtml = item.metrics
     .map((m) => `<div class="metric-card"><span class="metric-val">${esc(m.value)}</span><span class="metric-lbl">${esc(m.label)}</span></div>`)
     .join("");
-  const flowHtml = item.flow.map((step) => `<li>${esc(step)}</li>`).join("");
+  const flowHtml = item.flow.map((step) =>
+    typeof step === "string"
+      ? `<li>${esc(step)}</li>`
+      : `<li><strong>${esc(step.area)}:</strong> ${esc(step.text)}</li>`
+  ).join("");
   panel.innerHTML = `
     <p class="panel-label">${esc(item.tag)}</p>
     <h3>${esc(item.headline)}</h3>

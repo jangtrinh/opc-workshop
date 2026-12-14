@@ -1,18 +1,17 @@
-# OPC Workshop — Vận Hành One-Person Company
+# OPC Workshop — Hệ Điều Hành Kinh Doanh Một Người
 
-> Ứng dụng web tĩnh và bộ giáo trình của Jang Trịnh hướng dẫn vận hành One-Person Company (`OPC`).
+> Ứng dụng web tĩnh của Jang Trịnh hướng dẫn vận hành kinh doanh một người (`OPC`) trên 3 trụ cột Kinh doanh, Marketing và Vận hành.
 
 - Web App: https://jangtrinh.github.io/opc-workshop/
 - Repository: https://github.com/jangtrinh/opc-workshop
-- License: PolyForm Shield License 1.0.0 (FREE, source-available; xem `LICENSE`)
+- License: PolyForm Shield License 1.0.0 (xem `LICENSE`)
 
-## Phiên bản trang web chính (`index.html`)
-1. Chặng 1: Vì sao cần OPC. Phân tích `4` điểm gãy khi dùng AI rời rạc, gồm việc đốt `75%` hạn mức bot tuần.
-2. Chặng 2: Lối tư duy System Architect. Founder giữ `3` việc kiến trúc, tách Maker != Checker, giữ tháp `4` tầng và tự chủ `3` mức theo rủi ro.
-3. Chặng 3: Case thật & Starter Kit. Trình bày `12` slide giảng dạy và `3` tệp Starter Kit (`IDENTITY.md`, `ROLES.md`, `COORDINATION.md`). Kèm `3` case từ `design:os OPC`: `34` thread Figma với `29` tin nhắn PO, lộ thẻ `30/10` và đăng trùng Threads `#15` ngày `03/11`.
+## Nội dung chính trên trang web (`index.html`)
+1. Chặng 1: Vì sao cần OPC. Phân tích 4 điểm gãy khi làm kinh doanh một mình bằng chat AI rời rạc.
+2. Chặng 2: Lối tư duy System Architect. Chủ doanh nghiệp giữ 3 việc kiến trúc và tách Người làm khác Người kiểm. Hệ thống giữ tháp 4 tầng và tự chủ 3 mức theo rủi ro.
+3. Chặng 3: Ứng dụng ngành & Starter Kit. Gồm 12 slide trình chiếu, 3 tệp Starter Kit (`IDENTITY.md`, `ROLES.md`, `COORDINATION.md`) và 3 ứng dụng ngành nghề.
+4. Ba ứng dụng ngành nghề: **Yoga Business**, **Xây cộng đồng** và **Nutritionist** theo cấu trúc Kinh doanh, Marketing, Vận hành và Cổng kiểm rủi ro.
 
-## Kho tài liệu đầy đủ (`materials/`)
-- `materials/slides-and-script.md`: bản lưu trữ `180p/90p` gồm `24` slide và lời giảng đầy đủ.
-- `materials/facilitator-guide.md`: tài liệu giảng viên kèm kịch bản điều phối và đáp án chi tiết.
-- `materials/learner-workbook.md`: phiếu thực hành sạch cho học viên.
-- `materials/starter-kit/`: bộ `6` tệp đầy đủ gồm `IDENTITY.md`, `ROLES.md`, `COORDINATION.md`, `PHILOSOPHY.md`, `PRINCIPLES.md` và `HOW-TO-RUN.md`.
+## Kho tài liệu gốc mở rộng (`materials/`)
+- Thư mục `materials/` giữ nguyên bộ giáo án gốc mở rộng để tham khảo thêm.
+- Bao gồm `slides-and-script.md`, `facilitator-guide.md`, `learner-workbook.md` và thư mục `starter-kit/` với 6 tệp đầy đủ.

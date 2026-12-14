@@ -1,29 +1,29 @@
-# OPC Workshop — Vận Hành One-Person Company
+# OPC Workshop — Hệ Điều Hành Kinh Doanh Một Người
 
-Bộ tài liệu và ứng dụng web tương tác của Jang Trịnh giúp chuyển từ chat AI rời rạc sang vận hành One-Person Company (`OPC`).
+Ứng dụng web tương tác của Jang Trịnh hướng dẫn chuyển từ chat AI cảm tính sang hệ điều hành kinh doanh một người (`OPC`).
 
 - **Trang web & Slide trực tiếp:** [https://jangtrinh.github.io/opc-workshop/](https://jangtrinh.github.io/opc-workshop/)
-- **Phiên bản trang web rút gọn:** `3` chặng cốt lõi, `12` slide giảng dạy, `3` case thực tế và `3` tệp Starter Kit.
-- **Giấy phép:** `PolyForm Shield License 1.0.0` (miễn phí, mã nguồn cung cấp kèm điều khoản chống bán lại; xem [LICENSE](LICENSE)).
+- **Cấu trúc trang web:** `3` chặng cốt lõi, `12` slide giảng dạy, `3` ứng dụng ngành và `3` tệp Starter Kit.
+- **Giấy phép:** `PolyForm Shield License 1.0.0` (miễn phí, có điều khoản chống bán lại trong [LICENSE](LICENSE)).
 
 ---
 
-## Đối chiếu nhanh: Chợ chat hỏi-đáp vs. Hệ điều hành OPC
+## Đối chiếu nhanh: Chat AI rời rạc vs. Hệ điều hành OPC
 
-| Tiêu chí | Chợ chat hỏi-đáp | Hệ điều hành OPC |
+| Khía cạnh | Chat AI rời rạc | Hệ điều hành OPC |
 |---|---|---|
-| Vai trò Founder | Tự gõ lệnh vặt và tự sửa tay | System Architect: đặt hướng và duyệt điểm chốt |
-| Nơi lưu quy tắc | Trôi theo từng khung chat | Lưu cố định trong `3` tệp Markdown |
-| Kiểm tra đầu ra | Cùng một phiên AI tự khen đạt | Tách bạch Maker != Checker kèm bằng chứng thật |
-| Chạm thế giới thật | Dễ gửi nhầm hoặc chạy lặp | Chờ duyệt nguyên văn và khóa chống trùng |
+| Vai trò chủ doanh nghiệp | Tự làm mọi khâu nhỏ và tự sửa tay | System Architect: đặt chuẩn và duyệt điểm chạm khách |
+| Bản sắc & chuyên môn | Trôi theo từng đoạn chat ngắn hạn | Lưu cố định trong `3` tệp Markdown chuẩn |
+| Kiểm soát rủi ro | AI tự viết rồi tự nhận đạt chuẩn | Tách Người làm khác Người kiểm cùng cổng cấm rõ ràng |
+| Chạm khách hàng thật | Dễ lọt lỗi chuyên môn hoặc gửi trùng | Duyệt nguyên văn và kiểm tra đúng bản gửi khách |
 
 ---
 
 ## Ba chặng nội dung trên trang web
 
-1. **Chặng 1: Vì sao cần OPC.** Điểm qua `4` lỗi cấu trúc khi dùng AI rời rạc. Nút thắt Founder đốt `75%` hạn mức bot tuần, tự chấm tự qua, trượt ngữ cảnh và lặp lỗi mù.
-2. **Chặng 2: Lối tư duy System Architect.** Founder giữ đúng `3` việc kiến trúc và tách ranh giới Maker != Checker. Hệ thống áp dụng tháp `4` tầng và tự chủ `3` mức theo rủi ro đảo ngược.
-3. **Chặng 3: Case thật & Starter Kit 3 tệp.** Học viên xem `3` case từ `design:os OPC`: `34` thread Figma với `29` tin nhắn PO, lộ thẻ `30/10`. Sau đó là sự cố đăng trùng Threads `#15` ngày `03/11` và `3` tệp Markdown chuẩn để chạy thực tế.
+1. **Chặng 1: Vì sao cần OPC.** Chỉ ra `4` điểm gãy khi làm một mình bằng AI rời rạc. Đó là nghẽn ở chủ doanh nghiệp, loãng chất thương hiệu, tự viết tự duyệt và lặp lỗi mù.
+2. **Chặng 2: Lối tư duy System Architect.** Chủ doanh nghiệp giữ đúng `3` việc kiến trúc và tách khâu soạn nháp khỏi khâu rà soát. Hệ thống khóa tháp `4` tầng một chiều và tự chủ `3` mức theo rủi ro chạm khách.
+3. **Chặng 3: Ứng dụng ngành & Starter Kit 3 tệp.** Trình bày `3` ứng dụng **Yoga Business**, **Xây cộng đồng** và **Nutritionist**. Mỗi ứng dụng đi qua Kinh doanh, Marketing, Vận hành và Cổng kiểm rủi ro, kèm bộ `3` tệp Markdown dùng trong `15` phút.
 
 ---
 
@@ -31,20 +31,17 @@ Bộ tài liệu và ứng dụng web tương tác của Jang Trịnh giúp chuy
 
 | Đường dẫn | Mục đích |
 |---|---|
-| [index.html](index.html) & `assets/` | Ứng dụng web tĩnh gồm `3` chặng, `12` slide trình chiếu, `3` case thật và `3` tệp Starter Kit |
-| [materials/slides-and-script.md](materials/slides-and-script.md) | Kho lưu trữ giáo án đầy đủ bản `180p/90p` với `24` slide và lời giảng chi tiết |
-| [materials/facilitator-guide.md](materials/facilitator-guide.md) | Tài liệu dành cho giảng viên bản `180p/90p` kèm kịch bản từng phút và đáp án |
-| [materials/learner-workbook.md](materials/learner-workbook.md) | Phiếu thực hành sạch dành cho học viên trong lớp `180p/90p` |
-| [materials/starter-kit/](materials/starter-kit/HOW-TO-RUN.md) | Thư mục gốc gồm `6` tệp (`PHILOSOPHY.md`, `PRINCIPLES.md`, `IDENTITY.md`, `ROLES.md`, `COORDINATION.md`, `HOW-TO-RUN.md`) |
+| [index.html](index.html) & `assets/` | Trang web tĩnh gồm `3` chặng, `12` slide trình chiếu, `3` ứng dụng ngành và `3` tệp Starter Kit |
+| [materials/](materials/slides-and-script.md) | Kho lưu trữ giáo án gốc mở rộng gồm bộ slide đầy đủ, tài liệu giảng viên, phiếu học viên và bộ `6` tệp chi tiết |
 
 ---
 
 ## Chạy cục bộ
 
-Mở máy chủ tĩnh từ thư mục gốc của kho lưu trữ:
+Mở máy chủ tĩnh từ thư mục gốc của dự án:
 
 ```bash
 python3 -m http.server 4365 --bind 127.0.0.1
 ```
 
-Sau đó truy cập `http://127.0.0.1:4365/`.
+Sau đó mở địa chỉ `http://127.0.0.1:4365/` trên trình duyệt.

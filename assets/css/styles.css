@@ -237,10 +237,11 @@ h3 { margin: 0 0 10px; font-size: var(--t-20); font-weight: 600; line-height: 1.
 .panel-label, .mono-label { margin: 0 0 8px; color: var(--accent-ink); font-family: var(--font-mono); font-size: var(--t-13); font-weight: 600; }
 .case-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
 .metric-card { padding: 14px; background-color: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-md); }
-.metric-val { display: block; font-size: var(--t-24); font-weight: 800; line-height: 1.2; }
+.metric-val { display: block; font-size: var(--t-16); font-weight: 800; line-height: 1.3; }
 .metric-lbl { display: block; margin-top: 4px; color: var(--ink-secondary); font-size: var(--t-13); }
 .case-flow { margin: 0 0 18px; padding-left: 20px; color: var(--ink-secondary); }
 .case-flow li { margin-bottom: 8px; }
+.case-flow strong { color: var(--ink); }
 
 .case-lesson, .slide-takeaway {
   margin: 0;

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Một Người</title>
-  <meta name="description" content="Workshop OPC của Jang Trịnh: 3 chặng cốt lõi, 12 slide giảng dạy, 3 case thực tế từ design:os OPC và bộ Starter Kit 3 tệp Markdown chạy trên mọi công cụ AI.">
+  <title>Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Kinh Doanh Một Người</title>
+  <meta name="description" content="Workshop OPC của Jang Trịnh: 3 chặng cốt lõi, 12 slide giảng dạy, 3 ứng dụng ngành nghề (Yoga Business, Xây cộng đồng, Nutritionist) và Starter Kit 3 tệp Markdown.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Workshop Vận Hành OPC — One-Person Company">
-  <meta property="og:description" content="Chuyển từ chat AI rời rạc sang hệ điều hành một người có tách vai Maker != Checker, cổng kiểm tra tự động và Starter Kit 3 tệp Markdown.">
+  <meta property="og:title" content="Workshop Vận Hành OPC — Kinh Doanh Một Người">
+  <meta property="og:description" content="Hệ điều hành kinh doanh một người gồm 3 chặng, 12 slide, 3 ứng dụng ngành (Yoga Business, Xây cộng đồng, Nutritionist) và Starter Kit 3 tệp Markdown.">
   <meta property="og:url" content="https://jangtrinh.github.io/opc-workshop/">
   <meta property="og:image" content="https://jangtrinh.github.io/opc-workshop/assets/og-preview.png">
   <link rel="canonical" href="https://jangtrinh.github.io/opc-workshop/">
@@ -17,14 +17,14 @@
   {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": "Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Một Người",
-    "description": "Khóa học thực hành 3 chặng với 12 slide giảng dạy, 3 case thực tế từ hệ thống design:os OPC và bộ Starter Kit 3 tệp Markdown chuẩn.",
+    "name": "Workshop Vận Hành OPC — Từ Chat AI Cảm Tính Đến Hệ Điều Hành Kinh Doanh Một Người",
+    "description": "Khóa học thực hành 3 chặng với 12 slide giảng dạy, 3 ứng dụng ngành nghề (Yoga Business, Xây cộng đồng, Nutritionist) và bộ Starter Kit 3 tệp Markdown.",
     "provider": { "@type": "Person", "name": "Jang Trịnh", "url": "https://jangtrinh.github.io/opc-workshop/" },
     "inLanguage": "vi",
     "syllabusSections": [
-      { "@type": "Syllabus", "name": "Chặng 1: Vì sao cách chat AI rời rạc bị gãy" },
+      { "@type": "Syllabus", "name": "Chặng 1: Vì sao cách chat AI rời rạc sớm chạm trần" },
       { "@type": "Syllabus", "name": "Chặng 2: Lối tư duy System Architect & Tháp 4 tầng" },
-      { "@type": "Syllabus", "name": "Chặng 3: Case thực tế & Starter Kit 3 tệp Markdown" }
+      { "@type": "Syllabus", "name": "Chặng 3: Ứng dụng ngành nghề & Starter Kit 3 tệp Markdown" }
     ]
   }
   </script>
@@ -43,7 +43,7 @@
     <nav class="nav-links" aria-label="Điều hướng chính">
       <a href="#why">Vì sao cần</a>
       <a href="#mindset">Lối tư duy</a>
-      <a href="#cases">Case thật</a>
+      <a href="#cases">Ứng dụng ngành</a>
       <a href="#kit">Starter Kit</a>
     </nav>
     <div class="header-actions">
@@ -55,138 +55,138 @@
   <main id="main">
     <section class="hero" aria-labelledby="heroTitle">
       <p class="eyebrow">design:os OPC · Tài liệu Workshop</p>
-      <h1 id="heroTitle">Từ chat AI cảm tính đến hệ điều hành một người.</h1>
-      <p class="hero-lead">Thay thói quen gõ nhắc việc rời rạc bằng hệ thống vận hành One-Person Company có bản sắc cố định, tách bạch Maker != Checker và cổng kiểm tra biến sẹo thật thành luật tự động.</p>
+      <h1 id="heroTitle">Từ chat AI cảm tính đến hệ điều hành kinh doanh một người.</h1>
+      <p class="hero-lead">Thay thói quen tự làm mọi thứ và gõ chat rời rạc bằng hệ điều hành một người: giữ vững bản sắc, tách khâu soạn nháp khỏi khâu kiểm duyệt và chuẩn hóa từng bước kinh doanh, marketing đến vận hành.</p>
       <div class="hero-actions">
         <button id="heroStartDeckBtn" class="btn btn-primary" type="button">Trình chiếu 12 slide</button>
         <a class="btn btn-secondary" href="#kit">Lấy Starter Kit</a>
       </div>
       <dl class="summary-strip">
         <div><dt>Cấu trúc tinh gọn</dt><dd>3 chặng cốt lõi</dd></div>
-        <div><dt>Bộ bài giảng</dt><dd>12 slide giảng dạy</dd></div>
+        <div><dt>Bộ bài giảng</dt><dd>12 slide ứng dụng</dd></div>
         <div><dt>Mang về chạy ngay</dt><dd>3 tệp Markdown chuẩn</dd></div>
       </dl>
     </section>
 
     <section id="why" class="section" aria-labelledby="whyTitle">
-      <h2 id="whyTitle">Vì sao dùng AI theo kiểu hỏi-đáp sớm chạm trần</h2>
-      <p class="section-lead">Khi đầu việc tăng lên, mọi quy tắc gửi bằng lời trong khung chat đều trôi mất. Hệ điều hành OPC chuyển toàn bộ kỷ luật vận hành lên tệp và cổng kiểm độc lập.</p>
+      <h2 id="whyTitle">Vì sao làm kinh doanh một mình bằng chat AI rời rạc sớm chạm trần</h2>
+      <p class="section-lead">Khi số khách hàng và đầu việc tăng lên, mọi lời dặn trong khung chat đều trôi mất. Hệ điều hành OPC khóa toàn bộ chuẩn thương hiệu, quy trình và cổng kiểm rủi ro lên 3 tệp văn bản rõ ràng.</p>
 
       <div class="compare-wrap">
         <table class="compare-table">
           <thead>
             <tr>
               <th scope="col">Khía cạnh</th>
-              <th scope="col">Chợ chat hỏi-đáp</th>
+              <th scope="col">Chat AI rời rạc</th>
               <th scope="col">Hệ điều hành OPC</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Vai trò của bạn</td><td>Tự gõ lệnh vặt và tự sửa tay từng lỗi nhỏ</td><td>System Architect: đặt hướng, giữ gu, duyệt điểm chốt</td></tr>
-            <tr><td>Nơi giữ quy tắc</td><td>Trí nhớ ngắn hạn của từng đoạn chat</td><td>Lưu cố định trên 3 tệp Markdown dùng cho mọi công cụ</td></tr>
-            <tr><td>Kiểm tra chất lượng</td><td>Cùng một phiên AI tự viết rồi tự nhận đạt</td><td>Tách bạch Maker != Checker kèm bằng chứng ảnh hoặc log</td></tr>
-            <tr><td>Khi chạm thế giới thật</td><td>Dễ bấm nhầm hoặc gửi trùng khi mạng timeout</td><td>Chờ duyệt nguyên văn và khóa chống gửi trùng &gt;= 60s</td></tr>
+            <tr><td>Vai trò chủ doanh nghiệp</td><td>Tự làm mọi khâu nhỏ và tự sửa tay từng dòng</td><td>System Architect: đặt chuẩn, chốt đầu ra, duyệt điểm chạm khách</td></tr>
+            <tr><td>Bản sắc &amp; chuyên môn</td><td>Trôi tuột theo trí nhớ ngắn hạn của từng đoạn chat</td><td>Lưu cố định trên 3 tệp Markdown dùng cho mọi công cụ AI</td></tr>
+            <tr><td>Kiểm soát rủi ro với khách</td><td>Cùng một phiên AI tự soạn rồi tự nhận đạt chuẩn</td><td>Tách Người làm khác Người kiểm cùng cổng cấm an toàn</td></tr>
+            <tr><td>Khi gửi tin tới khách</td><td>Dễ lọt lời hứa quá đà, sót thông tin riêng tư hoặc gửi trùng</td><td>Duyệt nguyên văn trước khi gửi và kiểm tra bản xuất cuối</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="grid-2">
         <article class="panel">
-          <h3>01 · Nút thắt Founder (75% hạn mức)</h3>
-          <p>Khi Founder kiêm luôn người gõ lệnh chỉnh từng chi tiết nhỏ trong chat, tốc độ nghẽn lại đúng ở người điều hành và đốt tới 75% hạn mức bot hằng tuần.</p>
+          <h3>01 · Nút thắt chủ doanh nghiệp</h3>
+          <p>Khi người làm nghề một mình tự gõ từng yêu cầu nhỏ và tự sửa tay từng câu, thời gian dạy lớp, tư vấn và chăm khách đều bị nghẽn lại.</p>
         </article>
         <article class="panel">
-          <h3>02 · Tự chấm tự qua</h3>
-          <p>Mô hình vừa viết nháp vừa tự đánh giá rất dễ bỏ qua lỗi cấu trúc hoặc từ ngữ sáo rỗng, khiến sai sót đi thẳng tới người đọc.</p>
+          <h3>02 · Loãng chất thương hiệu</h3>
+          <p>Mỗi lần mở phiên trò chuyện mới là rơi sạch giọng văn riêng, biến bài chia sẻ tâm huyết thành văn mẫu sáo rỗng giống hệt ngoài kia.</p>
         </article>
         <article class="panel">
-          <h3>03 · Trượt ngữ cảnh</h3>
-          <p>Mỗi lần sang phiên mới hoặc đổi từ ChatGPT sang Claude, toàn bộ tiêu chuẩn thẩm mỹ và điều cấm lại phải gõ lại từ đầu.</p>
+          <h3>03 · Tự viết tự duyệt</h3>
+          <p>AI vừa soạn nháp vừa tự khen đạt rất dễ để lọt lỗi nhạy cảm như gợi ý tư thế nặng, kê đơn sức khỏe hay lộ thông tin học viên.</p>
         </article>
         <article class="panel">
           <h3>04 · Lặp lỗi mù</h3>
-          <p>Nếu chỉ phê bình trong hội thoại thay vì viết thêm cổng kiểm tra cố định, sự cố cũ chắc chắn tái diễn vào tuần kế tiếp.</p>
+          <p>Nếu chỉ nhắc miệng trong khung chat thay vì ghi vào sổ rút kinh nghiệm và thêm luật chặn, tuần sau bạn lại mất công sửa đúng lỗi cũ.</p>
         </article>
       </div>
     </section>
 
     <section id="mindset" class="section" aria-labelledby="mindsetTitle">
       <h2 id="mindsetTitle">Lối tư duy System Architect &amp; Tháp 4 tầng</h2>
-      <p class="section-lead">Thay vì điều chỉnh từng câu lệnh vặt, Founder giữ đúng quyền kiến trúc, phân định rạch ròi ba vai và khóa nguyên tắc theo thứ bậc một chiều.</p>
+      <p class="section-lead">Chủ doanh nghiệp giữ đúng vai trò thiết kế hệ thống, tách bạch khâu soạn nháp với khâu rà soát và khóa nguyên tắc theo thứ bậc một chiều.</p>
 
       <div class="grid-2">
         <article class="panel">
           <h3>5 nguyên lý cốt lõi</h3>
           <ol class="principle-list">
-            <li><strong>Chỉ giữ đúng 3 việc của Founder:</strong> đặt chuẩn bản sắc, chốt tiêu chí đạt trước khi giao và phê duyệt điểm chạm bên ngoài.</li>
-            <li><strong>Tách bạch Maker != Checker:</strong> phiên thực thi bị cấm tự chấm đạt; phiên kiểm chứng không được tự sửa đè sản phẩm.</li>
-            <li><strong>Tự chủ 3 mức theo rủi ro đảo ngược:</strong> việc nội bộ chạy tự do, việc đổi cấu trúc cần 2 góc nhìn, việc ra ngoài chờ duyệt nguyên văn.</li>
-            <li><strong>Nghiệm thu bằng bằng chứng thật:</strong> chỉ chấp nhận trạng thái sau lần chỉnh cuối kèm ảnh chụp màn hình hoặc log kiểm tra.</li>
-            <li><strong>Biến mọi lỗi lặp thành cổng chặn:</strong> mỗi lần phải sửa tay từ 2 lần trở lên phải ghi sổ học hỏi và thêm luật kiểm tra mới.</li>
+            <li><strong>Chỉ giữ đúng 3 việc của chủ doanh nghiệp:</strong> định vị bản sắc và ranh giới an toàn, chốt tiêu chí đầu ra, và duyệt điểm chạm trực tiếp tới khách hàng.</li>
+            <li><strong>Người làm khác Người kiểm (Maker != Checker):</strong> phiên AI soạn nháp bị cấm tự nhận đạt; khâu rà soát kiểm độc lập trước khi bạn duyệt.</li>
+            <li><strong>Tự chủ 3 mức theo rủi ro:</strong> việc nội bộ AI tự nháp, việc đổi cấu trúc gói cần 2 góc nhìn, việc chạm khách hàng thật bắt buộc duyệt nguyên văn.</li>
+            <li><strong>Nghiệm thu bằng bằng chứng hiển thị:</strong> chỉ chốt khi đã xem đúng nội dung hiển thị cuối cùng kèm kiểm tra quyền riêng tư và an toàn chuyên môn.</li>
+            <li><strong>Biến mọi lỗi lặp thành cổng chặn:</strong> mỗi lần phải sửa tay từ 2 lần trở lên phải ghi sổ rút kinh nghiệm và khóa thành luật kiểm tra mới.</li>
           </ol>
         </article>
         <article class="panel">
           <h3>Tháp nguyên tắc 4 tầng</h3>
           <ol class="tier-list">
-            <li><strong>Tầng 1 · Company:</strong> bản sắc, giọng nói, 3–5 mốc tham chiếu và danh sách điều cấm chung trong <code>IDENTITY.md</code>.</li>
-            <li><strong>Tầng 2 · Project:</strong> bảng màu, phông chữ, tiêu chuẩn kỹ thuật và bộ kiểm định riêng của từng sản phẩm.</li>
-            <li><strong>Tầng 3 · Role:</strong> ranh giới quyền hạn và điều cấm dành riêng cho Founder, Maker và Checker trong <code>ROLES.md</code>.</li>
-            <li><strong>Tầng 4 · Task:</strong> đặc tả của đầu việc hiện tại; tầng dưới chỉ được siết chặt thêm, tuyệt đối cấm nới lỏng tầng trên.</li>
+            <li><strong>Tầng 1 · Thương hiệu:</strong> khách hàng mục tiêu, giọng nói, 3–5 mốc tham chiếu tin cậy và điều cấm tuyệt đối trong <code>IDENTITY.md</code>.</li>
+            <li><strong>Tầng 2 · Kênh &amp; Sản phẩm:</strong> bảng giá, lộ trình khóa học, cấu trúc bản tin và tiêu chuẩn riêng của từng gói dịch vụ.</li>
+            <li><strong>Tầng 3 · Phân vai:</strong> ranh giới việc gì AI tự nháp, việc gì phải rà soát độc lập và việc gì chờ chủ doanh nghiệp trong <code>ROLES.md</code>.</li>
+            <li><strong>Tầng 4 · Đầu việc cụ thể:</strong> yêu cầu của công việc hôm nay; tầng dưới chỉ được siết chặt thêm, tuyệt đối cấm nới lỏng tầng trên.</li>
           </ol>
         </article>
       </div>
     </section>
 
     <section id="cases" class="section" aria-labelledby="casesTitle">
-      <h2 id="casesTitle">Vòng chạy chuẩn &amp; 3 case thực tế</h2>
-      <p class="section-lead">Toàn bộ dữ liệu dưới đây trích trực tiếp từ nhật ký vận hành cuối tháng 10 và đầu tháng 11/2026: mọi thành công hay sự cố đều đi qua cùng một vòng lặp chuẩn.</p>
+      <h2 id="casesTitle">Vòng vận hành chuẩn &amp; 3 ứng dụng ngành nghề</h2>
+      <p class="section-lead">Từ lớp Yoga, cộng đồng trả phí đến tư vấn dinh dưỡng 1-1: mọi hoạt động kinh doanh, marketing và vận hành đều đi qua cùng một vòng 5 bước có cổng kiểm soát rủi ro.</p>
 
       <figure class="diagram-box">
-        <svg id="opcLoopSvg" viewBox="0 0 920 124" role="img" aria-label="Vòng chạy chuẩn 5 bước của OPC trên tệp Markdown">
+        <svg id="opcLoopSvg" viewBox="0 0 920 124" role="img" aria-label="Vòng vận hành 5 bước trên tài liệu của hệ điều hành OPC">
           <rect x="20" y="20" width="152" height="84" rx="8" class="svg-box"/>
-          <text x="96" y="52" text-anchor="middle" class="svg-label">01 · Nhận việc</text>
-          <text x="96" y="78" text-anchor="middle" class="svg-sublabel">Chốt phạm vi</text>
+          <text x="96" y="52" text-anchor="middle" class="svg-label">01 · Đặt chuẩn</text>
+          <text x="96" y="78" text-anchor="middle" class="svg-sublabel">Bản sắc &amp; Giá trị</text>
           <line x1="172" y1="62" x2="200" y2="62" class="svg-arrow"/>
           <rect x="202" y="20" width="152" height="84" rx="8" class="svg-box"/>
           <text x="278" y="52" text-anchor="middle" class="svg-label">02 · Tiêu chí</text>
-          <text x="278" y="78" text-anchor="middle" class="svg-sublabel">Đặt cổng kiểm</text>
+          <text x="278" y="78" text-anchor="middle" class="svg-sublabel">Rõ đầu ra</text>
           <line x1="354" y1="62" x2="382" y2="62" class="svg-arrow"/>
           <rect x="384" y="20" width="152" height="84" rx="8" class="svg-box"/>
-          <text x="460" y="52" text-anchor="middle" class="svg-label">03 · Maker làm</text>
-          <text x="460" y="78" text-anchor="middle" class="svg-sublabel">Làm vùng riêng</text>
+          <text x="460" y="52" text-anchor="middle" class="svg-label">03 · AI soạn</text>
+          <text x="460" y="78" text-anchor="middle" class="svg-sublabel">Làm bản nháp</text>
           <line x1="536" y1="62" x2="564" y2="62" class="svg-arrow"/>
           <rect x="566" y="20" width="152" height="84" rx="8" class="svg-box"/>
-          <text x="642" y="52" text-anchor="middle" class="svg-label">04 · Checker đo</text>
+          <text x="642" y="52" text-anchor="middle" class="svg-label">04 · Rà soát</text>
           <text x="642" y="78" text-anchor="middle" class="svg-sublabel">Kiểm độc lập</text>
           <line x1="718" y1="62" x2="746" y2="62" class="svg-arrow"/>
           <rect x="748" y="20" width="152" height="84" rx="8" class="svg-box svg-box-accent"/>
           <text x="824" y="52" text-anchor="middle" class="svg-label">05 · Duyệt &amp; học</text>
-          <text x="824" y="78" text-anchor="middle" class="svg-sublabel">Bằng chứng thật</text>
+          <text x="824" y="78" text-anchor="middle" class="svg-sublabel">Gửi khách &amp; lưu</text>
         </svg>
       </figure>
 
-      <div id="caseTabs" class="tab-bar" role="tablist" aria-label="Chọn tình huống thực tế"></div>
+      <div id="caseTabs" class="tab-bar" role="tablist" aria-label="Chọn ứng dụng ngành nghề"></div>
       <article id="caseDetailPanel" class="case-panel" role="tabpanel" aria-live="polite"></article>
 
       <div class="grid-3">
         <article class="panel">
           <h3>Tuần 1 · Chạy gọn 3 tệp</h3>
-          <p>Điền xong bộ Starter Kit cho 1 dự án thật, tách Checker ở các đầu việc quan trọng và ghi lại mọi lỗi phải sửa tay từ 2 lần trở lên.</p>
+          <p>Điền xong bộ Starter Kit cho một quy trình thật, tách khâu rà soát ở mọi thông điệp gửi khách và ghi lại lỗi phải sửa tay từ 2 lần.</p>
         </article>
         <article class="panel">
           <h3>Tháng 1 · Khóa lỗi thành cổng</h3>
-          <p>Đưa các lỗi hay gặp trong sổ học hỏi vào bước kiểm tra tệp xuất cuối và rút tin nhắn điều phối xuống dưới 3 dòng.</p>
+          <p>Đưa các lỗi hay gặp trong sổ rút kinh nghiệm vào bảng kiểm trước khi xuất bản để giảm dần thời gian đọc sửa lại.</p>
         </article>
         <article class="panel">
-          <h3>Khi quá tải · Mới tách vai</h3>
-          <p>Chỉ tách thêm vai chuyên trách khi khối lượng công việc lặp đủ lớn, tuyệt đối không dựng thêm tầng quản lý hình thức.</p>
+          <h3>Khi tăng khách · Mới tách vai</h3>
+          <p>Chỉ tách thêm trợ lý hoặc đầu việc chuyên trách khi lượng khách tăng rõ rệt, giữ bộ máy vận hành luôn tinh gọn.</p>
         </article>
       </div>
     </section>
 
     <section id="kit" class="section" aria-labelledby="kitTitle">
       <h2 id="kitTitle">Bộ Starter Kit 3 tệp Markdown</h2>
-      <p class="section-lead">Sao chép hoặc tải từng tệp về máy, điền phần trong ngoặc nhọn bằng dự án thật của bạn rồi gửi đường dẫn tệp cho bất kỳ công cụ AI nào.</p>
+      <p class="section-lead">Sao chép hoặc tải từng tệp về máy, điền phần trong ngoặc nhọn bằng chính công việc kinh doanh của bạn rồi gửi kèm cho bất kỳ công cụ AI nào.</p>
 
       <div class="kit-bar">
         <div id="kitTabs" class="tab-bar" role="tablist" aria-label="Chọn tệp trong Starter Kit"></div>
@@ -202,17 +202,17 @@
       <pre class="code-view"><code id="kitCodeView"></code></pre>
 
       <aside class="callout-box">
-        <p>Kho lưu trữ giữ nguyên bộ giáo án gốc đầy đủ gồm 24 slide, tài liệu giảng viên, phiếu thực hành sạch và bộ 6 tệp hướng dẫn chi tiết.</p>
+        <p>Kho lưu trữ giữ nguyên bộ giáo án gốc mở rộng trong thư mục materials để bạn tham khảo thêm khi cần.</p>
         <a href="https://github.com/jangtrinh/opc-workshop/tree/main/materials" target="_blank" rel="noopener noreferrer">Mở thư mục materials trên GitHub</a>
       </aside>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>design:os OPC · PolyForm Shield 1.0.0 (FREE, source-available)</p>
+    <p>design:os OPC · PolyForm Shield 1.0.0</p>
     <nav class="footer-links" aria-label="Liên kết tài liệu">
       <a href="https://github.com/jangtrinh/opc-workshop" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-      <a href="https://github.com/jangtrinh/opc-workshop/tree/main/materials" target="_blank" rel="noopener noreferrer">Bộ tài liệu 180p/90p</a>
+      <a href="https://github.com/jangtrinh/opc-workshop/tree/main/materials" target="_blank" rel="noopener noreferrer">Thư mục materials</a>
       <a href="https://github.com/jangtrinh/opc-workshop/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Giấy phép</a>
     </nav>
   </footer>
