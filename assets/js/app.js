@@ -73,11 +73,26 @@ function getActiveKit() {
   return STARTER_KIT_FILES.find((item) => item.id === state.activeKitId) || STARTER_KIT_FILES[0];
 }
 
-function setKitStatus(message) {
-  const el = $("kitCopyStatus");
+function setStatus(id, message) {
+  const el = $(id);
   if (!el) return;
   el.textContent = message;
   window.setTimeout(() => { if (el.textContent === message) el.textContent = ""; }, 2400);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
 }
 
 function renderKit() {
@@ -99,24 +114,20 @@ function initKit() {
     if (!btn) return;
     state.activeKitId = btn.dataset.kitId;
     renderKit();
-    setKitStatus("");
+    setStatus("kitCopyStatus", "");
   });
 
   $("copyKitBtn")?.addEventListener("click", async () => {
     const file = getActiveKit();
-    try {
-      await navigator.clipboard.writeText(file.content);
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = file.content;
-      area.setAttribute("readonly", "");
-      area.style.cssText = "position:fixed;opacity:0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-    }
-    setKitStatus(`Đã chép ${file.id}`);
+    await copyText(file.content);
+    setStatus("kitCopyStatus", `Đã chép ${file.id}`);
+  });
+
+  $("copyKbPromptBtn")?.addEventListener("click", async () => {
+    const text = $("kbPromptCode")?.textContent || "";
+    if (!text) return;
+    await copyText(text);
+    setStatus("kbCopyStatus", "Đã chép prompt");
   });
 
   $("downloadKitBtn")?.addEventListener("click", () => {
@@ -127,7 +138,7 @@ function initKit() {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setKitStatus(`Đã tải ${file.id}`);
+    setStatus("kitCopyStatus", `Đã tải ${file.id}`);
   });
 }
 

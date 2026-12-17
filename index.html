@@ -186,7 +186,7 @@
 
     <section id="kit" class="section" aria-labelledby="kitTitle">
       <h2 id="kitTitle">Bộ Starter Kit 4 tệp Markdown</h2>
-      <p class="section-lead">Sao chép <code>INTERVIEW.md</code> dán vào AI để trả lời bộ 34 câu hỏi TinyBiz + LOTUS trước, sau đó AI xuất trọn 3 tệp <code>IDENTITY.md</code>, <code>ROLES.md</code>, <code>COORDINATION.md</code>.</p>
+      <p class="section-lead">Sao chép <code>INTERVIEW.md</code> dán vào AI để trả lời bộ 34 câu hỏi TinyBiz + LOTUS (kèm giải thích dễ hiểu và ví dụ sát đúng ngành nghề), sau đó AI xuất trọn 3 tệp <code>IDENTITY.md</code>, <code>ROLES.md</code>, <code>COORDINATION.md</code>.</p>
 
       <div class="kit-bar">
         <div id="kitTabs" class="tab-bar" role="tablist" aria-label="Chọn tệp trong Starter Kit"></div>
@@ -200,6 +200,31 @@
       </div>
 
       <pre class="code-view"><code id="kitCodeView"></code></pre>
+
+      <article class="panel kb-panel" aria-labelledby="kbTitle">
+        <p class="panel-label">Tầng 2 nâng cao · Kho tri thức có trích nguồn</p>
+        <h3 id="kbTitle">Nối 3 tệp OPC sang design-os-knowledge-builder</h3>
+        <p>Ba tệp Markdown giữ nguyên để bạn tự sửa mỗi tuần. Khi cần thêm kiến thức chuyên môn chính xác (dinh dưỡng, giải phẫu, nghiên cứu ngách) mà không để AI bịa số liệu, hãy đưa 3 tệp làm la bàn cho <strong>design-os-knowledge-builder</strong> đọc và đề xuất gói kiến thức cần xây.</p>
+        <ol class="kb-steps">
+          <li><strong>01 · Phỏng vấn (INTERVIEW.md)</strong><span>Trả lời 34 câu với giải thích dễ hiểu theo đúng nghề của bạn.</span></li>
+          <li><strong>02 · Chốt 3 tệp OPC</strong><span>AI xuất IDENTITY, ROLES và COORDINATION để dùng ngay.</span></li>
+          <li><strong>03 · Đề xuất gói tri thức</strong><span>Knowledge Builder đọc 3 tệp, tìm khoảng trống và xin bạn duyệt.</span></li>
+          <li><strong>04 · Nuôi ngược AI làm việc</strong><span>Kho tri thức có trích nguồn cung cấp dữ kiện thật cho khâu làm và kiểm.</span></li>
+        </ol>
+        <ul class="case-flow">
+          <li><strong>Đọc từ IDENTITY.md:</strong> Rút ra câu hỏi trọng tâm, giới hạn lời hứa và những điều cấm hứa ẩu để khóa nguồn đối chứng.</li>
+          <li><strong>Đọc từ ROLES.md:</strong> Xác định các nhận định quan trọng mà khâu kiểm duyệt bắt buộc phải kiểm tra trích dẫn trước khi đăng.</li>
+          <li><strong>Đọc từ COORDINATION.md:</strong> Lấy danh sách lỗi lặp AI hay bịa nhất trong Sổ rút kinh nghiệm để đóng gói tri thức trước tiên.</li>
+        </ul>
+        <pre class="code-view code-view-compact"><code id="kbPromptCode">Đọc 3 tệp IDENTITY.md, ROLES.md và COORDINATION.md của tôi.
+Dùng skill es-knowledge-forge (bước 1 Concept): đề xuất tối đa 3 Knowledge Pack chuyên môn cần xây nhất cho doanh nghiệp của tôi (kèm câu hỏi pack trả lời, nguồn công khai uy tín cần đóng băng và ontology.proposal.yaml).
+Hỏi tôi chốt duyệt trước khi chạy pack init.</code></pre>
+        <div class="kb-actions">
+          <button id="copyKbPromptBtn" class="btn btn-secondary" type="button">Sao chép prompt</button>
+          <a class="btn btn-secondary" href="https://github.com/jangtrinh/design-os-knowledge-builder" target="_blank" rel="noopener noreferrer">Mở Knowledge Builder</a>
+          <span id="kbCopyStatus" class="kit-status" role="status" aria-live="polite"></span>
+        </div>
+      </article>
 
       <aside class="callout-box">
         <p>Kho lưu trữ giữ nguyên bộ giáo án gốc mở rộng trong thư mục materials để bạn tham khảo thêm khi cần.</p>
